@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
+using static UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics.HapticsUtility;
 
 [System.Serializable]
 public enum InputCommand
@@ -181,6 +182,11 @@ public class InputManager : Singleton<InputManager>
 
 
 
+    public void TriggerVibration()
+    {
+        rightController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.5f, 0.1f);
+        leftController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.5f, 0.1f);
+    }
     public void TrigerVibration(InputCommand command, VibrationType vibrationType)
     {
         XRController controller = GetControllerByInput(command);
