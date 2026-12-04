@@ -14,4 +14,12 @@ public class TargetDards : MonoBehaviour
         score += points;
         scoreText.text = score + "Points";
     }
+
+    private void ResetThrowables()
+    {
+        foreach (var throwable in throwableObjects)
+        {
+            
+        }
+    }
 }
