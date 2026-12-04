@@ -13,20 +13,30 @@ public class InputStation : MonoBehaviour
 
     private void Update()
     {
-        if (InputManager.Instance.IsPressed(InputCommand.JoystickClickRight) || InputManager.Instance.IsPressed(InputCommand.TriggerRight))
+        if (InputManager.Instance.IsPressed(InputCommand.PrimaryButtonLeft))
         {
-            trigger.GetComponent<MeshRenderer>().material.color = Color.green;
-            InputManager.Instance.TrigerVibration(InputCommand.TriggerRight, VibrationType.Pulse)   ;
+            primaryButton.GetComponent<MeshRenderer>().material.color = Color.green;
+            InputManager.Instance.TrigerVibration(InputCommand.PrimaryButtonLeft, VibrationType.Pulse);
         }
-        else if(InputManager.Instance.IsPressed(InputCommand.JoystickClickLeft) || InputManager.Instance.IsPressed(InputCommand.TriggerLeft))
+        else if (InputManager.Instance.IsPressed(InputCommand.PrimaryButtonRight))
         {
-            trigger.GetComponent<MeshRenderer>().material.color = Color.green;
-            InputManager.Instance.TrigerVibration(InputCommand.TriggerLeft, VibrationType.Pulse);
+            primaryButton.GetComponent<MeshRenderer>().material.color = Color.green;
+            InputManager.Instance.TrigerVibration(InputCommand.PrimaryButtonRight, VibrationType.Pulse);
         }
-        else
+        else primaryButton.GetComponent<MeshRenderer>().material.color = Color.white;
+
+
+        if(InputManager.Instance.IsPressed(InputCommand.JoystickClickLeft))
         {
-            trigger.GetComponent<MeshRenderer>().material.color = Color.white;
+            joystickClick.GetComponent<MeshRenderer>().material.color = Color.green;
+            InputManager.Instance.TrigerVibration(InputCommand.JoystickClickLeft, VibrationType.Pulse);
         }
+        else if (InputManager.Instance.IsPressed(InputCommand.JoystickClickRight))
+        {
+            joystickClick.GetComponent<MeshRenderer>().material.color = Color.green;
+            InputManager.Instance.TrigerVibration(InputCommand.JoystickClickRight, VibrationType.Pulse);
+        }
+        else joystickClick.GetComponent<MeshRenderer>().material.color = Color.white;
 
 
         grip.transform.localScale = new Vector3(0, InputManager.Instance.GetFloat(InputCommand.GripRight), 0);
