@@ -1,7 +1,6 @@
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 
-public class InputStation : MonoBehaviour
+public class InputsShowcase : MonoBehaviour
 {
     [Header("Table Items")]
     [SerializeField] GameObject triggerGameobject;
@@ -26,7 +25,7 @@ public class InputStation : MonoBehaviour
         else primaryButtonGameobject.GetComponent<MeshRenderer>().material.color = Color.white;
 
 
-        if(InputManager.Instance.IsPressed(InputCommand.JoystickClickLeft))
+        if (InputManager.Instance.IsPressed(InputCommand.JoystickClickLeft))
         {
             joystickClickGameobject.GetComponent<MeshRenderer>().material.color = Color.green;
             InputManager.Instance.TrigerVibration(InputCommand.JoystickClickLeft, VibrationType.Pulse);
@@ -45,5 +44,4 @@ public class InputStation : MonoBehaviour
         joystickGameobject.transform.localPosition = new Vector3(InputManager.Instance.GetVector2(InputCommand.JoystickRight).x, 0, InputManager.Instance.GetVector2(InputCommand.JoystickRight).y);
 
     }
-
 }
