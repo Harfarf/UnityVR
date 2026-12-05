@@ -38,10 +38,10 @@ public class InputsShowcase : MonoBehaviour
         else joystickClickGameobject.GetComponent<MeshRenderer>().material.color = Color.white;
 
 
-        gripGameobject.transform.localScale = new Vector3(0, InputManager.Instance.GetFloat(InputCommand.GripRight), 0);
-        triggerGameobject.transform.localScale = new Vector3(0, InputManager.Instance.GetFloat(InputCommand.TriggerRight), 0);
+        gripGameobject.transform.localScale = new Vector3(1, InputManager.Instance.GetFloat(InputCommand.GripRight), 1);
+        triggerGameobject.transform.localScale = new Vector3(1, InputManager.Instance.GetFloat(InputCommand.TriggerRight), 1);
 
-        joystickGameobject.transform.localPosition = new Vector3(InputManager.Instance.GetVector2(InputCommand.JoystickRight).x, 0, InputManager.Instance.GetVector2(InputCommand.JoystickRight).y);
+        joystickGameobject.transform.localPosition = new Vector3(InputManager.Instance.GetVector2(InputCommand.JoystickLeft).x, 0, InputManager.Instance.GetVector2(InputCommand.JoystickLeft).y);
 
     }
 }

@@ -4076,6 +4076,38 @@ Transform:
   - {fileID: 762236043}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &881956292
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 881956293}
+  m_Layer: 0
+  m_Name: pivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &881956293
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 881956292}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.0977, y: 0.010999978, z: -0.3918}
+  m_LocalScale: {x: 0.06896995, y: 0.0023120425, z: 0.06592193}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4675439377514607063}
+  m_Father: {fileID: 3429140225435815347}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &924700101
 GameObject:
   m_ObjectHideFlags: 0
@@ -5196,7 +5228,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.81
+      value: 0.76
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6975,7 +7007,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4838444139093620, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
       propertyPath: m_Name
-      value: Throwable (1)
+      value: Throwable
       objectReference: {fileID: 0}
     - target: {fileID: 8664053530827453834, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7690,7 +7722,7 @@ Transform:
   m_Children:
   - {fileID: 3996632999872724482}
   - {fileID: 3321409511380658042}
-  - {fileID: 4675439377514607063}
+  - {fileID: 881956293}
   - {fileID: 5573030631927676732}
   - {fileID: 4031148410677218988}
   - {fileID: 3725849752862146464}
@@ -7963,12 +7995,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1466136212302086854}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0977, y: 0.011, z: -0.3918}
-  m_LocalScale: {x: 0.06896995, y: 0.0023120425, z: 0.06592193}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3429140225435815347}
+  m_Father: {fileID: 881956293}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &4735109720482463535
 PrefabInstance:
@@ -8216,8 +8248,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d3451f75bd29fa47bc4d5c0cea145a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputsShowcase
-  triggerGameobject: {fileID: 6387959035440923624}
-  gripGameobject: {fileID: 7793709178662172547}
+  triggerGameobject: {fileID: 3343603075389264623}
+  gripGameobject: {fileID: 3581509573471957692}
   primaryButtonGameobject: {fileID: 3611692318931579710}
   joystickGameobject: {fileID: 1466136212302086854}
   joystickClickGameobject: {fileID: 8741184024304080399}
