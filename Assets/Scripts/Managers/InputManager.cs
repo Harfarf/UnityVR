@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using static UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics.HapticsUtility;
 
@@ -18,6 +20,7 @@ public enum InputCommand
     PrimaryButtonLeft = 7,
     JoystickLeft = 8,
     JoystickClickLeft = 9,
+    OpenMenu = 10,
 }
 
 public enum XRController
@@ -48,6 +51,7 @@ public class InputManager : Singleton<InputManager>
     private InputAction primaryButtonLeftInputAction;
     private InputAction joystickLeftInputAction;
     private InputAction joystickClickLeftInputAction;
+    private InputAction openMenuInputAction;
 
 
 
@@ -74,6 +78,7 @@ public class InputManager : Singleton<InputManager>
         primaryButtonLeftInputAction = playerInput.actions["PrimaryButtonLeft"];
         joystickLeftInputAction = playerInput.actions["JoystickLeft"];
         joystickClickLeftInputAction = playerInput.actions["JoystickClickLeft"];
+        openMenuInputAction = playerInput.actions["OpenMenu"];
     }
 
     public bool GetInput(InputCommand inputCommand)
@@ -102,6 +107,8 @@ public class InputManager : Singleton<InputManager>
                 return joystickLeftInputAction.triggered;
             case InputCommand.JoystickClickLeft:
                 return joystickClickLeftInputAction.triggered;
+            case InputCommand.OpenMenu:
+                return openMenuInputAction.triggered;
             default:
                 return false;
 
@@ -166,21 +173,6 @@ public class InputManager : Singleton<InputManager>
 
 
 
-    XRController GetControllerByInput(InputCommand command)
-    {
-       if(command == InputCommand.TriggerRight || command == InputCommand.GripRight || command == InputCommand.PrimaryButtonRight || command == InputCommand.JoystickRight || command == InputCommand.JoystickClickRight)
-        {
-            return XRController.Right;
-        }
-        else if (command == InputCommand.TriggerLeft || command == InputCommand.GripLeft || command == InputCommand.PrimaryButtonLeft || command == InputCommand.JoystickLeft || command == InputCommand.JoystickClickLeft)
-        {
-            return XRController.Left;
-        }
-
-        return XRController.Right;
-    }
-
-
 
     public void TriggerVibration()
     {
@@ -210,5 +202,42 @@ public class InputManager : Singleton<InputManager>
         //}
         //catch (OperationCanceledException) {}
     }
+
+
+
+
+
+
+
+
+    XRController GetControllerByInput(InputCommand command)
+    {
+        if (command == InputCommand.TriggerRight || command == InputCommand.GripRight || command == InputCommand.PrimaryButtonRight || command == InputCommand.JoystickRight || command == InputCommand.JoystickClickRight)
+        {
+            return XRController.Right;
+        }
+        else if (command == InputCommand.TriggerLeft || command == InputCommand.GripLeft || command == InputCommand.PrimaryButtonLeft || command == InputCommand.JoystickLeft || command == InputCommand.JoystickClickLeft)
+        {
+            return XRController.Left;
+        }
+
+        return XRController.Right;
+    }
+
+    public string GetDevice()
+    {
+        string model = SystemInfo.deviceModel;
+        var controller = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+        string controllerName = controller.isValid ? controller.name : "Unknown";
+
+        var displays = new List<XRDisplaySubsystem>();
+        SubsystemManager.GetSubsystems(displays);
+        float hz = 0;
+
+        if (displays.Count > 0) displays[0].TryGetDisplayRefreshRate(out hz);
+        string deviceInfo = $"Modelo: {model} · Mando: {controllerName} · {hz} Hz";
+        return deviceInfo;
+    }
+
 
 }
