@@ -1,13 +1,10 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
-public class TargetDards : MonoBehaviour
+public class TargetDards : MonoBehaviour, IMinigame
 {
     [SerializeField] TextMeshPro scoreText;
-    List<GameObject> throwableObjects = new List<GameObject>();
     int score = 0;
 
     public void AddScore(int points)
@@ -16,11 +13,15 @@ public class TargetDards : MonoBehaviour
         scoreText.text = score + "Points";
     }
 
-    private void ResetThrowables()
+    #region
+    public void SetupMinigame()
     {
-        foreach (var throwable in throwableObjects)
-        {
-            
-        }
+
     }
+    public void ResetMinigame()
+    {
+        score = 0;
+        scoreText.text = "0 Points";
+    }
+    #endregion
 }

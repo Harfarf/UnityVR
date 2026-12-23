@@ -30,6 +30,11 @@ public class ResetMinigame : MonoBehaviour
             }
         }
 
+        if (TryGetComponent<IMinigame>(out var minigameMainScript))
+        {
+            minigameMainScript.ResetMinigame();
+        }
+
         switch (minigame)
         {
             case Minigames.TARGET:

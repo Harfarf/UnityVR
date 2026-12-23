@@ -2148,7 +2148,7 @@ MonoBehaviour:
   onCollisionEnter:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1170630015}
+      - m_Target: {fileID: 150978382286707059}
         m_TargetAssemblyTypeName: TargetDards, Assembly-CSharp
         m_MethodName: AddScore
         m_Mode: 3
@@ -5198,7 +5198,7 @@ MonoBehaviour:
   onCollisionEnter:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1170630015}
+      - m_Target: {fileID: 150978382286707059}
         m_TargetAssemblyTypeName: TargetDards, Assembly-CSharp
         m_MethodName: AddScore
         m_Mode: 3
@@ -5303,7 +5303,6 @@ GameObject:
   - component: {fileID: 1170630019}
   - component: {fileID: 1170630018}
   - component: {fileID: 1170630016}
-  - component: {fileID: 1170630015}
   - component: {fileID: 1170630021}
   m_Layer: 0
   m_Name: Target
@@ -5312,19 +5311,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
   m_IsActive: 1
---- !u!114 &1170630015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1170630014}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a4268a56909f8c45aa0c2c9085764a5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TargetDards
-  scoreText: {fileID: 698076468}
 --- !u!114 &1170630016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5347,7 +5333,7 @@ MonoBehaviour:
   onCollisionEnter:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1170630015}
+      - m_Target: {fileID: 150978382286707059}
         m_TargetAssemblyTypeName: TargetDards, Assembly-CSharp
         m_MethodName: AddScore
         m_Mode: 3
@@ -10716,8 +10702,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8415517825543178897, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 150978382286707059}
   m_SourcePrefab: {fileID: 100100000, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+--- !u!1 &150978382286707058 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8415517825543178897, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+  m_PrefabInstance: {fileID: 150978382286707057}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &150978382286707059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 150978382286707058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4268a56909f8c45aa0c2c9085764a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetDards
+  scoreText: {fileID: 698076468}
 --- !u!1001 &660496670950365199
 PrefabInstance:
   m_ObjectHideFlags: 0
