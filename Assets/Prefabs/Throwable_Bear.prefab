@@ -85,7 +85,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3334234568678800076}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 318fe8f860b1bca4bb3989f704467ce6, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
