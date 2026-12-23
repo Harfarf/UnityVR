@@ -675,6 +675,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: minigame
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: itemsToReset.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: 'itemsToReset.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1420066510}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: 'itemsToReset.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2043108992}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: 'itemsToReset.Array.data[2]'
+      value: 
+      objectReference: {fileID: 684325765}
     - target: {fileID: 8415517825543178897, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
       propertyPath: m_Name
       value: RestartMinigame_CANS
@@ -741,6 +761,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+--- !u!114 &109119869 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1601514366361651006, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+  m_PrefabInstance: {fileID: 109119868}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3c0e3bc7cab2e4d95b9908c6f8b982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Throwable
 --- !u!1 &138478061
 GameObject:
   m_ObjectHideFlags: 0
@@ -1487,6 +1518,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+--- !u!114 &311524100 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1601514366361651006, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+  m_PrefabInstance: {fileID: 311524099}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3c0e3bc7cab2e4d95b9908c6f8b982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Throwable
 --- !u!1 &312821317
 GameObject:
   m_ObjectHideFlags: 0
@@ -2603,6 +2645,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+--- !u!114 &554794246 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1601514366361651006, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+  m_PrefabInstance: {fileID: 554794245}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3c0e3bc7cab2e4d95b9908c6f8b982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Throwable
 --- !u!1 &582502184
 GameObject:
   m_ObjectHideFlags: 0
@@ -3104,6 +3157,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+--- !u!114 &684325765 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1601514366361651006, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+  m_PrefabInstance: {fileID: 684325764}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3c0e3bc7cab2e4d95b9908c6f8b982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Throwable
 --- !u!1 &684500416
 GameObject:
   m_ObjectHideFlags: 0
@@ -3626,6 +3690,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+--- !u!114 &752467507 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1601514366361651006, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+  m_PrefabInstance: {fileID: 752467506}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3c0e3bc7cab2e4d95b9908c6f8b982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Throwable
 --- !u!1 &760378434
 GameObject:
   m_ObjectHideFlags: 0
@@ -4932,6 +5007,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: minigame
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8415517825543178897, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
       propertyPath: m_Name
       value: RestartMinigame_ELECTRICITY
@@ -5435,6 +5514,78 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+--- !u!114 &1176846472 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1601514366361651006, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+  m_PrefabInstance: {fileID: 1176846471}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3c0e3bc7cab2e4d95b9908c6f8b982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Throwable
+--- !u!1001 &1187500967
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4697580679063587899, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -50.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 4697580679063587899, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.323
+      objectReference: {fileID: 0}
+    - target: {fileID: 4697580679063587899, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.118
+      objectReference: {fileID: 0}
+    - target: {fileID: 4697580679063587899, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5838147
+      objectReference: {fileID: 0}
+    - target: {fileID: 4697580679063587899, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5905167
+      objectReference: {fileID: 0}
+    - target: {fileID: 4697580679063587899, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.39173156
+      objectReference: {fileID: 0}
+    - target: {fileID: 4697580679063587899, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.39622843
+      objectReference: {fileID: 0}
+    - target: {fileID: 4697580679063587899, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90.653
+      objectReference: {fileID: 0}
+    - target: {fileID: 4697580679063587899, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -67.721985
+      objectReference: {fileID: 0}
+    - target: {fileID: 4697580679063587899, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: minigame
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8415517825543178897, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: m_Name
+      value: RestartMinigame_DARKSOUNDS
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
 --- !u!1 &1207629589
 GameObject:
   m_ObjectHideFlags: 0
@@ -6478,6 +6629,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+--- !u!114 &1420066510 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1601514366361651006, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+  m_PrefabInstance: {fileID: 1420066509}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3c0e3bc7cab2e4d95b9908c6f8b982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Throwable
 --- !u!1001 &1443869336
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6526,6 +6688,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: minigame
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: itemsToReset.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: 'itemsToReset.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1819786032}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: 'itemsToReset.Array.data[1]'
+      value: 
+      objectReference: {fileID: 109119869}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: 'itemsToReset.Array.data[2]'
+      value: 
+      objectReference: {fileID: 554794246}
     - target: {fileID: 8415517825543178897, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
       propertyPath: m_Name
       value: RestartMinigame_BALLOONS
@@ -8218,6 +8400,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+--- !u!114 &1819786032 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1601514366361651006, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+  m_PrefabInstance: {fileID: 1819786031}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3c0e3bc7cab2e4d95b9908c6f8b982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Throwable
 --- !u!1001 &1825250011
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8632,6 +8825,10 @@ PrefabInstance:
     - target: {fileID: 4697580679063587899, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: minigame
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8415517825543178897, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
       propertyPath: m_Name
@@ -9898,6 +10095,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+--- !u!114 &2043108992 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1601514366361651006, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+  m_PrefabInstance: {fileID: 2043108991}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3c0e3bc7cab2e4d95b9908c6f8b982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Throwable
 --- !u!1 &2055618756
 GameObject:
   m_ObjectHideFlags: 0
@@ -10485,6 +10693,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: itemsToReset.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: 'itemsToReset.Array.data[0]'
+      value: 
+      objectReference: {fileID: 311524100}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: 'itemsToReset.Array.data[1]'
+      value: 
+      objectReference: {fileID: 752467507}
+    - target: {fileID: 6103213060057162633, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
+      propertyPath: 'itemsToReset.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1176846472}
     - target: {fileID: 8415517825543178897, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
       propertyPath: m_Name
       value: RestartMinigame_TARGET
@@ -11429,26 +11653,27 @@ SceneRoots:
   - {fileID: 54072623}
   - {fileID: 2009242875}
   - {fileID: 1542340137}
-  - {fileID: 1170630020}
+  - {fileID: 150978382286707057}
   - {fileID: 311524099}
   - {fileID: 752467506}
   - {fileID: 1176846471}
-  - {fileID: 150978382286707057}
+  - {fileID: 1170630020}
   - {fileID: 312821318}
   - {fileID: 776484785}
-  - {fileID: 863821455}
+  - {fileID: 104326785}
   - {fileID: 1420066509}
   - {fileID: 2043108991}
   - {fileID: 684325764}
-  - {fileID: 104326785}
+  - {fileID: 863821455}
   - {fileID: 1795953016}
   - {fileID: 54564365}
+  - {fileID: 1187500967}
   - {fileID: 684500421}
   - {fileID: 790219525}
   - {fileID: 9428996}
   - {fileID: 686673080}
-  - {fileID: 699266756}
   - {fileID: 1958074932}
+  - {fileID: 699266756}
   - {fileID: 652414182}
   - {fileID: 1464621261}
   - {fileID: 1080035698}

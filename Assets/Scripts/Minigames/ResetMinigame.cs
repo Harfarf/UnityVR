@@ -1,0 +1,59 @@
+using UnityEngine;
+
+[System.Serializable]
+public enum Minigames
+{
+    TARGET = 0,
+    CANS = 1,
+    SIMON_SAYS = 2,
+    ELECTRICITY = 3,
+    BALLOONS = 4,
+    DARK_SOUNDS = 5
+}
+
+public class ResetMinigame : MonoBehaviour
+{
+    [SerializeField] Minigames minigame;
+    [SerializeField] Throwable[] itemsToReset;
+    private string controllerTag = "VRcontroller";
+
+
+
+    private void ResetingMinigame()
+    {
+        if (itemsToReset.Length > 0)
+        {
+            foreach (Throwable item in itemsToReset)
+            {
+                item.transform.position = item.GetInitialTransform().position;
+                item.transform.rotation = item.GetInitialTransform().rotation;
+            }
+        }
+
+        switch (minigame)
+        {
+            case Minigames.TARGET:
+                break;
+            case Minigames.CANS:
+                break;
+            case Minigames.SIMON_SAYS:
+                break;
+            case Minigames.ELECTRICITY:
+                break;
+            case Minigames.BALLOONS:
+                break;
+            case Minigames.DARK_SOUNDS:
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.transform.CompareTag(controllerTag))
+        {
+            ResetingMinigame();
+        }
+    }
+}
