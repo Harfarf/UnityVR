@@ -958,6 +958,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 280cd7dd371b19645a1e29f15f5817a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CansMinigame
+  allBalls:
+  - {fileID: 1420066510}
+  - {fileID: 2043108992}
+  - {fileID: 684325765}
   allCans:
   - {fileID: 4735109720482463537}
   - {fileID: 2125188709}
@@ -10734,7 +10738,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8415517825543178897, guid: 9dd76bfc5b8bd3949bce083d4fc72b6f, type: 3}
       propertyPath: m_Name
-      value: RestartMinigame_SIMON
+      value: RestartMinigame_SIMONSAYS
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12872,6 +12876,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a4268a56909f8c45aa0c2c9085764a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetDards
+  allBalls:
+  - {fileID: 311524100}
+  - {fileID: 752467507}
+  - {fileID: 1176846472}
   scoreText: {fileID: 698076468}
 --- !u!1001 &660496670950365199
 PrefabInstance:

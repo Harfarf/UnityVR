@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class TargetDards : MonoBehaviour, IMinigame
 {
+    [SerializeField] Throwable[] allBalls;
     [SerializeField] TextMeshPro scoreText;
     int score = 0;
 
@@ -28,6 +29,13 @@ public class TargetDards : MonoBehaviour, IMinigame
     {
         score = 0;
         scoreText.text = "0 Points";
+
+        foreach (Throwable ball in allBalls)
+        {
+            ball.transform.position = ball.GetInitialTransform().position;
+            ball.transform.rotation = ball.GetInitialTransform().rotation;
+            ball.ResetCollision();
+        }
     }
     #endregion
 }

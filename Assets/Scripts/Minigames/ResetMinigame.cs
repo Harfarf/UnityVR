@@ -15,23 +15,12 @@ public enum Minigames
 public class ResetMinigame : MonoBehaviour
 {
     [SerializeField] Minigames minigame;
-    [SerializeField] Throwable[] itemsToReset;
     private string controllerTag = "VRcontroller";
 
 
 
     private void ResetingMinigame()
     {
-        if (itemsToReset.Length > 0)
-        {
-            foreach (Throwable item in itemsToReset)
-            {
-                item.transform.position = item.GetInitialTransform().position;
-                item.transform.rotation = item.GetInitialTransform().rotation;
-                item.ResetCollision();
-            }
-        }
-
         if (TryGetComponent<IMinigame>(out var minigameMainScript))
         {
             minigameMainScript.ResetMinigame();

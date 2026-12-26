@@ -5,6 +5,7 @@ using UnityEngine.SocialPlatforms.Impl;
 
 public class CansMinigame : MonoBehaviour, IMinigame
 {
+    [SerializeField] Throwable[] allBalls;
     [SerializeField] GameObject[] allCans;
     [SerializeField] TextMeshPro scoreText;
     private Dictionary<GameObject, Transform> cansPositions;
@@ -38,6 +39,12 @@ public class CansMinigame : MonoBehaviour, IMinigame
             can.transform.position = cansPositions[can].position;
             can.transform.rotation = cansPositions[can].rotation;
             scoreText.text = "0 Points";
+        }
+        foreach (Throwable ball in allBalls)
+        {
+            ball.transform.position = ball.GetInitialTransform().position;
+            ball.transform.rotation = ball.GetInitialTransform().rotation;
+            ball.ResetCollision();
         }
     }
     #endregion
