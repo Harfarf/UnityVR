@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
 
 public class CansMinigame : MonoBehaviour, IMinigame
 {
@@ -34,11 +33,13 @@ public class CansMinigame : MonoBehaviour, IMinigame
     }
     public void ResetMinigame()
     {
+        score = 0;
+        scoreText.text = "0 Points";
+
         foreach (GameObject can in allCans)
         {
             can.transform.position = cansPositions[can].position;
             can.transform.rotation = cansPositions[can].rotation;
-            scoreText.text = "0 Points";
         }
         foreach (Throwable ball in allBalls)
         {
