@@ -3,12 +3,13 @@ using UnityEngine;
 [System.Serializable]
 public enum Minigames
 {
-    TARGET = 0,
-    CANS = 1,
-    SIMON_SAYS = 2,
-    ELECTRICITY = 3,
-    BALLOONS = 4,
-    DARK_SOUNDS = 5
+    NONE = 0,
+    TARGET = 1,
+    CANS = 2,
+    SIMON_SAYS = 3,
+    ELECTRICITY = 4,
+    BALLOONS = 5,
+    DARK_SOUNDS = 6
 }
 
 public class ResetMinigame : MonoBehaviour
@@ -27,6 +28,7 @@ public class ResetMinigame : MonoBehaviour
             {
                 item.transform.position = item.GetInitialTransform().position;
                 item.transform.rotation = item.GetInitialTransform().rotation;
+                item.ResetCollision();
             }
         }
 

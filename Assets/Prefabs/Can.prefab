@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 6059968654781042187}
   - component: {fileID: 2838888129761909447}
   - component: {fileID: 3364103010602574652}
+  - component: {fileID: 3021440205671453377}
   m_Layer: 0
   m_Name: Can
   m_TagString: Untagged
@@ -234,6 +235,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.0000002, y: 1.9999999, z: 1.0000004}
   m_Center: {x: 0.00000005960465, y: 0, z: -0.00000008940698}
+--- !u!114 &3021440205671453377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2810183876587972238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3c0e3bc7cab2e4d95b9908c6f8b982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Throwable
+  hasVibration: 1
+  hasSound: 1
+  minigame: 0
+  collisionEvents: []
 --- !u!1 &6511092256363686717
 GameObject:
   m_ObjectHideFlags: 0

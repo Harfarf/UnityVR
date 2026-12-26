@@ -19,7 +19,7 @@ GameObject:
   m_Layer: 0
   m_Name: Throwable
   m_TagString: Throwable
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 8418204508859773708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -381,3 +381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c3c0e3bc7cab2e4d95b9908c6f8b982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Throwable
+  hasVibration: 1
+  hasSound: 1
+  minigame: 0
+  collisionEvents: []
