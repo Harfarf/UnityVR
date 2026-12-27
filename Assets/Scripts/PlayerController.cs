@@ -1,8 +1,10 @@
 using System;
 using UnityEngine;
+using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] TextMeshPro ticketsText;
     public event Action<int> OnTicketsUpdated;
     public int playerTickets { get; private set; } = 0;
 
@@ -12,6 +14,8 @@ public class PlayerController : MonoBehaviour
         PlayerData data = DataManager.Instance.LoadData();
         playerTickets = data.playerTickets;
         OnTicketsUpdated?.Invoke(playerTickets);
+
+        ticketsText.text = "Tickets:\n" + playerTickets;
     }
 
     public void GiveTickets(int amount)
@@ -21,5 +25,7 @@ public class PlayerController : MonoBehaviour
         data.playerTickets = playerTickets;
         DataManager.Instance.SaveData(data);
         OnTicketsUpdated?.Invoke(playerTickets);
+
+        ticketsText.text = "Tickets \n" + playerTickets;
     }
 }

@@ -13656,6 +13656,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b138fdae56346854fb4aacd297c97470, type: 3}
+--- !u!114 &1936897557 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8415603205798327082, guid: 254c88bc3987cf14489dabe15b3a6218, type: 3}
+  m_PrefabInstance: {fileID: 5191166018160586195}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
 --- !u!1 &1945892693
 GameObject:
   m_ObjectHideFlags: 0
@@ -15846,6 +15857,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df31663a43d262542ba6de3eb70754fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  ticketsText: {fileID: 1936897557}
 --- !u!1001 &2110094892
 PrefabInstance:
   m_ObjectHideFlags: 0
