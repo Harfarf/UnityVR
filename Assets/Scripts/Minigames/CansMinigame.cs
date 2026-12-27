@@ -48,9 +48,7 @@ public class CansMinigame : MonoBehaviour, IMinigame
         }
         foreach (Throwable ball in allBalls)
         {
-            ball.transform.position = ball.GetInitialTransform().position;
-            ball.transform.rotation = ball.GetInitialTransform().rotation;
-            ball.ResetCollision();
+            ball.ResetThrow();
         }
     }
     #endregion
