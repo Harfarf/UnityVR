@@ -20,6 +20,11 @@ public class CansMinigame : MonoBehaviour, IMinigame
         {
             can.GetComponent<Rigidbody>().Sleep();
         }
+
+        foreach (Throwable ball in allBalls)
+        {
+            ball.gameObject.SetActive(false);
+        }
     }
 
     private void Update()
@@ -41,6 +46,11 @@ public class CansMinigame : MonoBehaviour, IMinigame
         int tickets = score;
         if (score >= allCans.Length) tickets += 3;
         scoreText.text = tickets + " Tickets";
+
+        foreach (Throwable ball in allBalls)
+        {
+            ball.gameObject.SetActive(false);
+        }
 
         if (tickets <= 0) return;
 
@@ -90,6 +100,7 @@ public class CansMinigame : MonoBehaviour, IMinigame
 
         foreach (Throwable ball in allBalls)
         {
+            ball.gameObject.SetActive(true);
             ball.ResetThrow();
         }
 

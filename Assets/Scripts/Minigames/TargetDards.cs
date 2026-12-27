@@ -7,15 +7,20 @@ public class TargetDards : MonoBehaviour, IMinigame
     [SerializeField] TextMeshPro scoreText;
     int score = 0;
     private bool gameEnded;
+    private bool isMinigameActive;
 
     void Start()
     {
         SetupMinigame();
+        foreach (Throwable ball in allBalls)
+        {
+            ball.gameObject.SetActive(false);
+        }
     }
 
     private void Update()
     {
-        if (gameEnded || allBalls.Length == 0) return;
+        if (!isMinigameActive || gameEnded || allBalls.Length == 0) return;
 
         foreach (Throwable ball in allBalls)
         {
@@ -28,6 +33,13 @@ public class TargetDards : MonoBehaviour, IMinigame
     private void EndGame()
     {
         gameEnded = true;
+        isMinigameActive = false;
+
+        foreach (Throwable ball in allBalls)
+        {
+            ball.gameObject.SetActive(false);
+        }
+
         if (score <= 0) return;
 
         PlayerController player = FindFirstObjectByType<PlayerController>();
@@ -37,7 +49,7 @@ public class TargetDards : MonoBehaviour, IMinigame
 
     public void AddScore(int points)
     {
-        if (gameEnded) return;
+        if (!isMinigameActive || gameEnded) return;
         score += points;
         scoreText.text = score + "Points";
     }
@@ -55,8 +67,14 @@ public class TargetDards : MonoBehaviour, IMinigame
 
         foreach (Throwable ball in allBalls)
         {
-            if (ball != null) ball.ResetThrow();
+            if (ball != null)
+            {
+                ball.gameObject.SetActive(true);
+                ball.ResetThrow();
+            }
         }
+
+        isMinigameActive = true;
     }
     #endregion
 }
