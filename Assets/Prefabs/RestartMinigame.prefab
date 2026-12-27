@@ -363,9 +363,9 @@ Light:
   m_Type: 0
   m_Color: {r: 0.835156, g: 1, b: 0.48113203, a: 1}
   m_Intensity: 8
-  m_Range: 1.6
-  m_SpotAngle: 32.832882
-  m_InnerSpotAngle: 21.80208
+  m_Range: 1.3903035
+  m_SpotAngle: 20.303476
+  m_InnerSpotAngle: 12.074369
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 0
