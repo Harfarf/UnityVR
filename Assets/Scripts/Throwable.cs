@@ -70,8 +70,18 @@ public class Throwable : MonoBehaviour
     {
         if (collision.transform.CompareTag(floorTag) && hasBeenGrabbed)
         {
-            if(hasVibration) InputManager.Instance.TriggerVibration();
-            if(hasSound) GetComponent<AudioSource>().Play();
+            float speed = collision.relativeVelocity.magnitude;
+            if (speed >= 0.4f)
+            {
+                float strength = Mathf.Clamp01(speed / 8f);
+                if (hasVibration) InputManager.Instance.TriggerVibration(strength);
+                if (hasSound)
+                {
+                    AudioSource source = GetComponent<AudioSource>();
+                    source.volume = strength;
+                    source.Play();
+                }
+            }
         }
 
         bool hitTarget = false;

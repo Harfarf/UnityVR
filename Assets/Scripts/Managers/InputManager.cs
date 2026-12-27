@@ -188,10 +188,11 @@ public class InputManager : Singleton<InputManager>
 
 
 
-    public void TriggerVibration()
+    public void TriggerVibration(float amplitude)
     {
-        rightController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.5f, 0.1f);
-        leftController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.5f, 0.1f);
+        amplitude = Mathf.Clamp01(amplitude);
+        rightController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(amplitude, 0.1f);
+        leftController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(amplitude, 0.1f);
     }
 
     public void LongVibration()
