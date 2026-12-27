@@ -15373,6 +15373,32 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 24.78263, y: 15.838227, z: 26.221008}
   m_Center: {x: 11.891218, y: 7.4190636, z: 8.266162}
+--- !u!114 &2057992802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579927841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
+  emissionColor: {r: 0.9851457, g: 1, b: 0, a: 1}
+--- !u!114 &2065335302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 65335205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
+  emissionColor: {r: 0, g: 0.7789726, b: 1, a: 1}
 --- !u!1001 &2096117946
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15521,84 +15547,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1261219347311424931, guid: 9e4cf093393d1794088c23600810c054, type: 3}
   m_PrefabInstance: {fileID: 2096117946}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2065335302
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 65335205}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
-  emissionColor: {r: 0, g: 0.7789726, b: 1, a: 1}
---- !u!114 &2119034302
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1119034256}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
-  emissionColor: {r: 0.051037073, g: 1, b: 0, a: 1}
---- !u!114 &2057992802
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 579927841}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
-  emissionColor: {r: 0.9851457, g: 1, b: 0, a: 1}
---- !u!114 &2128982402
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1289821938}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
-  emissionColor: {r: 1, g: 0, b: 0.056230545, a: 1}
---- !u!114 &2164889702
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1648898627}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
-  emissionColor: {r: 1, g: 0.42075467, b: 0.89550865, a: 1}
---- !u!114 &2169568202
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1695686140}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
-  emissionColor: {r: 1, g: 0.49839932, b: 0, a: 1}
 --- !u!1 &2100000101
 GameObject:
   m_ObjectHideFlags: 0
@@ -15806,6 +15754,19 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2810183876587972238, guid: 5dc329c32ebd9ba40a9dd209aea6142d, type: 3}
   m_PrefabInstance: {fileID: 2110094892}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2119034302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119034256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
+  emissionColor: {r: 0.051037073, g: 1, b: 0, a: 1}
 --- !u!1 &2119351093
 GameObject:
   m_ObjectHideFlags: 0
@@ -15960,6 +15921,19 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2810183876587972238, guid: 5dc329c32ebd9ba40a9dd209aea6142d, type: 3}
   m_PrefabInstance: {fileID: 2125188707}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2128982402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289821938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
+  emissionColor: {r: 1, g: 0, b: 0.056230545, a: 1}
 --- !u!1001 &2141175876
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16174,6 +16148,32 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2810183876587972238, guid: 5dc329c32ebd9ba40a9dd209aea6142d, type: 3}
   m_PrefabInstance: {fileID: 2144968412}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2164889702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648898627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
+  emissionColor: {r: 1, g: 0.42075467, b: 0.89550865, a: 1}
+--- !u!114 &2169568202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695686140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c4e9a12b8d34f6a91c0e5d27b3a8f14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimonLight
+  emissionColor: {r: 1, g: 0.49839932, b: 0, a: 1}
 --- !u!1001 &150978382286707057
 PrefabInstance:
   m_ObjectHideFlags: 0
