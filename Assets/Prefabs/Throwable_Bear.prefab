@@ -85,7 +85,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3334234568678800076}
-  m_Material: {fileID: 13400000, guid: 318fe8f860b1bca4bb3989f704467ce6, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -97,8 +97,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 3.8663294, z: 2.086707}
-  m_Center: {x: 9.2330743e-10, y: 0.47123167, z: 0.024683276}
+  m_Size: {x: 1.6114279, y: 3.8663294, z: 2.086707}
+  m_Center: {x: 0.30571422, y: 0.47123164, z: 0.024683267}
 --- !u!4 &6226300077429756210 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8664053530827453834, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}

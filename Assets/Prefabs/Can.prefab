@@ -195,7 +195,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2810183876587972238}
   serializedVersion: 5
-  m_Mass: 3
+  m_Mass: 0.1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -221,7 +221,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2810183876587972238}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 111e088b16f769743838da5008fbd933, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -249,7 +249,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Throwable
   hasVibration: 1
   hasSound: 1
-  minigame: 0
   collisionEvents: []
 --- !u!1 &6511092256363686717
 GameObject:
