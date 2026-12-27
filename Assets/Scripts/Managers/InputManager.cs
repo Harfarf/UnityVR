@@ -21,6 +21,8 @@ public enum InputCommand
     JoystickLeft = 8,
     JoystickClickLeft = 9,
     OpenMenu = 10,
+    SecondaryButtonRight = 11,
+    SecondaryButtonLeft = 12,
 }
 
 public enum XRController
@@ -52,6 +54,8 @@ public class InputManager : Singleton<InputManager>
     private InputAction joystickLeftInputAction;
     private InputAction joystickClickLeftInputAction;
     private InputAction openMenuInputAction;
+    private InputAction secondaryButtonRightInputAction;
+    private InputAction secondaryButtonLeftInputAction;
 
 
 
@@ -79,6 +83,8 @@ public class InputManager : Singleton<InputManager>
         joystickLeftInputAction = playerInput.actions["JoystickLeft"];
         joystickClickLeftInputAction = playerInput.actions["JoystickClickLeft"];
         openMenuInputAction = playerInput.actions["OpenMenu"];
+        secondaryButtonRightInputAction = playerInput.actions["SecondaryButtonRight"];
+        secondaryButtonLeftInputAction = playerInput.actions["SecondaryButtonLeft"];
     }
 
     public bool GetInput(InputCommand inputCommand)
@@ -109,6 +115,10 @@ public class InputManager : Singleton<InputManager>
                 return joystickClickLeftInputAction.triggered;
             case InputCommand.OpenMenu:
                 return openMenuInputAction.triggered;
+            case InputCommand.SecondaryButtonRight:
+                return secondaryButtonRightInputAction.triggered;
+            case InputCommand.SecondaryButtonLeft:
+                return secondaryButtonLeftInputAction.triggered;
             default:
                 return false;
 
@@ -163,6 +173,10 @@ public class InputManager : Singleton<InputManager>
                 return primaryButtonLeftInputAction.IsPressed();
             case InputCommand.JoystickClickLeft:
                 return joystickClickLeftInputAction.IsPressed();
+            case InputCommand.SecondaryButtonRight:
+                return secondaryButtonRightInputAction.IsPressed();
+            case InputCommand.SecondaryButtonLeft:
+                return secondaryButtonLeftInputAction.IsPressed();
             default:
                 return false;
         }
@@ -178,6 +192,12 @@ public class InputManager : Singleton<InputManager>
     {
         rightController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.5f, 0.1f);
         leftController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.5f, 0.1f);
+    }
+
+    public void LongVibration()
+    {
+        rightController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.8f, 0.6f);
+        leftController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.8f, 0.6f);
     }
     public void TrigerVibration(InputCommand command, VibrationType vibrationType)
     {
@@ -212,11 +232,11 @@ public class InputManager : Singleton<InputManager>
 
     XRController GetControllerByInput(InputCommand command)
     {
-        if (command == InputCommand.TriggerRight || command == InputCommand.GripRight || command == InputCommand.PrimaryButtonRight || command == InputCommand.JoystickRight || command == InputCommand.JoystickClickRight)
+        if (command == InputCommand.TriggerRight || command == InputCommand.GripRight || command == InputCommand.PrimaryButtonRight || command == InputCommand.SecondaryButtonRight || command == InputCommand.JoystickRight || command == InputCommand.JoystickClickRight)
         {
             return XRController.Right;
         }
-        else if (command == InputCommand.TriggerLeft || command == InputCommand.GripLeft || command == InputCommand.PrimaryButtonLeft || command == InputCommand.JoystickLeft || command == InputCommand.JoystickClickLeft)
+        else if (command == InputCommand.TriggerLeft || command == InputCommand.GripLeft || command == InputCommand.PrimaryButtonLeft || command == InputCommand.SecondaryButtonLeft || command == InputCommand.JoystickLeft || command == InputCommand.JoystickClickLeft)
         {
             return XRController.Left;
         }

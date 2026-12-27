@@ -67,6 +67,26 @@
                     "priority": 0
                 },
                 {
+                    "name": "SecondaryButtonRight",
+                    "type": "Button",
+                    "id": "a7c3e1b4-5d28-4f91-9c6a-2e8b0d47f315",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "SecondaryButtonLeft",
+                    "type": "Button",
+                    "id": "b8d4f2c5-6e39-40a2-8d7b-3f9c1e58a426",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "JoystickRight",
                     "type": "Value",
                     "id": "8a2508d7-0daa-45e8-9977-f30f6c8f16a3",
@@ -121,7 +141,7 @@
                 {
                     "name": "",
                     "id": "f55dfa71-c3a7-40dc-85d5-79f72a610994",
-                    "path": "<XRController>{RightHand}/{TriggerButton}",
+                    "path": "<XRController>{RightHand}/{Trigger}",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -165,7 +185,7 @@
                 {
                     "name": "",
                     "id": "d39f41d7-a77c-4b2b-8f35-fbeb4265cfef",
-                    "path": "<XRController>{LeftHand}/{TriggerButton}",
+                    "path": "<XRController>{LeftHand}/{Trigger}",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -198,7 +218,7 @@
                 {
                     "name": "",
                     "id": "a6ad0e4f-76a0-4f4d-a03e-e1802475db99",
-                    "path": "<XRController>{LeftHand}/{Primary2DAxis}",
+                    "path": "<XRController>{RightHand}/{Primary2DAxis}",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -236,6 +256,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "OpenMenu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c1e5a7d0-8f42-4b19-9a3c-6d0e2f71b538",
+                    "path": "<XRController>{RightHand}/{SecondaryButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SecondaryButtonRight",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d2f6b8e1-9a53-4c20-8b4d-7e1f3a82c649",
+                    "path": "<XRController>{LeftHand}/{SecondaryButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SecondaryButtonLeft",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

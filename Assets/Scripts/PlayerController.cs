@@ -11,15 +11,15 @@ public class PlayerController : MonoBehaviour
         //Load Data
         PlayerData data = DataManager.Instance.LoadData();
         playerTickets = data.playerTickets;
-        OnTicketsUpdated.Invoke(playerTickets);
+        OnTicketsUpdated?.Invoke(playerTickets);
     }
 
-    public void GiveTickets()
+    public void GiveTickets(int amount)
     {
-        playerTickets++;
+        playerTickets += amount;
         PlayerData data = DataManager.Instance.LoadData();
         data.playerTickets = playerTickets;
         DataManager.Instance.SaveData(data);
-        OnTicketsUpdated.Invoke(playerTickets);
+        OnTicketsUpdated?.Invoke(playerTickets);
     }
 }
