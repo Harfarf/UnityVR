@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 
 [System.Serializable]
@@ -16,6 +17,7 @@ public class Throwable : MonoBehaviour
     private string floorTag = "Floor";
     private Transform initialTransform;
     private bool canCollide = true;
+    private bool hasBeenGrabbed;
 
     [SerializeField] private bool hasVibration = true;
     [SerializeField] private bool hasSound = true;
@@ -26,6 +28,11 @@ public class Throwable : MonoBehaviour
     private void Start()
     {
         initialTransform = transform;
+        XRGrabInteractable grab = GetComponent<XRGrabInteractable>();
+        if (grab != null)
+        {
+            grab.selectEntered.AddListener(_ => hasBeenGrabbed = true);
+        }
     }
 
     public Transform GetInitialTransform()
@@ -35,11 +42,12 @@ public class Throwable : MonoBehaviour
     public void ResetCollision()
     {
         canCollide = true;
+        hasBeenGrabbed = false;
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.transform.CompareTag(floorTag))
+        if (collision.transform.CompareTag(floorTag) && hasBeenGrabbed)
         {
             if(hasVibration) InputManager.Instance.TriggerVibration();
             if(hasSound) GetComponent<AudioSource>().Play();
