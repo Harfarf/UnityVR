@@ -58,7 +58,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
             yield return new WaitForSeconds(1f);
         }
 
-        gameStateText.text = "Game started!";
+        gameStateText.text = "Game ongoing!";
         yield return new WaitForSeconds(1f);
 
         for (sequenceLength = 1; sequenceLength <= combination.Length; sequenceLength++)
