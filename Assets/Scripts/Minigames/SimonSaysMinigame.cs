@@ -1,107 +1,233 @@
-using System.Collections;
+using System.Collections.Generic;
+using System.Threading;
 using TMPro;
 using UnityEngine;
 
 public class SimonSaysMinigame : MonoBehaviour, IMinigame
 {
-    [SerializeField] private GameObject[] colorLights;
-    [SerializeField] private GameObject[] pushButtons;
+    private enum GameState { Waiting, Showing, Repeating, End }
+
+    [SerializeField] private SimonLight[] lights;
     [SerializeField] private TextMeshPro scoreText;
     [SerializeField] private TextMeshPro gameStateText;
+    [SerializeField] private bool twoHandsMode = true;
 
-    private int score = 0;
-    private int[] combination = new int[20];
-    private int sequenceLength;
-    private int expectedIndex;
-    private bool canPress;
-    private bool lost;
+    private readonly List<int> sequence = new List<int>();
+    private GameState state = GameState.Waiting;
+    private int index;
+    private int record;
+    private bool triggerHeld;
+    private bool gripHeld;
+    private CancellationTokenSource gameCts;
+    private AudioSource audioSource;
 
-    void Start()
+    private void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         SetupMinigame();
     }
 
-    public void SimonButtonPushed(int buttonID)
+    private void Update()
     {
-        pushButtons[buttonID - 1].GetComponent<Throwable>().ResetCollision();
-        if (!canPress) return;
-
-        if (buttonID != combination[expectedIndex])
+        if ((state == GameState.Waiting || state == GameState.End) && InputManager.Instance.GetInput(InputCommand.JoystickClickRight))
         {
-            canPress = false;
-            lost = true;
-            gameStateText.text = "Game over!";
+            StartGame();
             return;
         }
 
-        expectedIndex++;
-        if (expectedIndex < sequenceLength) return;
+        if (state != GameState.Repeating) return;
 
-        canPress = false;
-        score++;
-        scoreText.text = score + " Points";
+        if (InputManager.Instance.GetInput(InputCommand.PrimaryButtonRight))
+        {
+            Press(1, InputCommand.PrimaryButtonRight);
+        }
+        if (InputManager.Instance.GetInput(InputCommand.SecondaryButtonRight))
+        {
+            Press(2, InputCommand.SecondaryButtonRight);
+        }
+        if (InputManager.Instance.GetInput(InputCommand.PrimaryButtonLeft))
+        {
+            Press(3, InputCommand.PrimaryButtonLeft);
+        }
+        if (InputManager.Instance.GetInput(InputCommand.SecondaryButtonLeft))
+        {
+            Press(4, InputCommand.SecondaryButtonLeft);
+        }
+
+        float triggerValue = twoHandsMode
+            ? InputManager.Instance.GetFloat(InputCommand.TriggerLeft)
+            : Mathf.Max(InputManager.Instance.GetFloat(InputCommand.TriggerLeft), InputManager.Instance.GetFloat(InputCommand.TriggerRight));
+        bool triggerPressed = triggerValue > 0.8f;
+        if (triggerPressed && !triggerHeld)
+        {
+            Press(5, twoHandsMode ? InputCommand.TriggerLeft : InputCommand.TriggerRight);
+        }
+        triggerHeld = triggerPressed;
+
+        float gripValue = twoHandsMode
+            ? InputManager.Instance.GetFloat(InputCommand.GripRight)
+            : Mathf.Max(InputManager.Instance.GetFloat(InputCommand.GripLeft), InputManager.Instance.GetFloat(InputCommand.GripRight));
+        bool gripPressed = gripValue > 0.8f;
+        if (gripPressed && !gripHeld)
+        {
+            Press(6, InputCommand.GripRight);
+        }
+        gripHeld = gripPressed;
     }
 
-    private IEnumerator StartMinigameLoop()
+    private void StartGame()
     {
-        canPress = false;
-        lost = false;
+        CancelGame();
+        gameCts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+        state = GameState.Showing;
+        sequence.Clear();
+        index = 0;
+        triggerHeld = false;
+        gripHeld = false;
+        GameLoop(gameCts.Token);
+    }
 
-        for (int i = 0; i < combination.Length; i++)
+    private async Awaitable GameLoop(CancellationToken token)
+    {
+        try
         {
-            combination[i] = Random.Range(1, 5);
-        }
-
-        for (int i = 3; i > 0; i--)
-        {
-            gameStateText.text = i + "...";
-            yield return new WaitForSeconds(1f);
-        }
-
-        gameStateText.text = "Game ongoing!";
-        yield return new WaitForSeconds(1f);
-
-        for (sequenceLength = 1; sequenceLength <= combination.Length; sequenceLength++)
-        {
-            for (int i = 0; i < sequenceLength; i++)
+            while (state != GameState.End)
             {
-                colorLights[combination[i] - 1].SetActive(true);
-                yield return new WaitForSeconds(0.6f);
-                colorLights[combination[i] - 1].SetActive(false);
-                yield return new WaitForSeconds(0.25f);
+                state = GameState.Showing;
+                sequence.Add(Random.Range(1, lights.Length + 1));
+                UpdateTexts();
+
+                await ShowSequence(token);
+                if (token.IsCancellationRequested) return;
+
+                state = GameState.Repeating;
+                index = 0;
+                gameStateText.text = "Repeat";
+
+                while (state == GameState.Repeating)
+                {
+                    await Awaitable.NextFrameAsync(token);
+                }
+
+                if (state == GameState.End) return;
             }
+        }
+        catch (System.OperationCanceledException)
+        {
+        }
+    }
 
-            expectedIndex = 0;
-            canPress = true;
-            while (canPress) yield return null;
+    private async Awaitable ShowSequence(CancellationToken token)
+    {
+        float lightDuration = LightDuration();
+        float pause = PauseDuration();
+        gameStateText.text = "Showing";
 
-            if (lost) yield break;
-            yield return new WaitForSeconds(0.4f);
+        for (int i = 0; i < sequence.Count; i++)
+        {
+            await lights[sequence[i] - 1].TurnOn(lightDuration);
+            if (token.IsCancellationRequested) return;
+            await Awaitable.WaitForSecondsAsync(pause, token);
+        }
+    }
+
+    private void Press(int button, InputCommand command)
+    {
+        if (state != GameState.Repeating) return;
+
+        InputManager.Instance.TrigerVibration(command, VibrationType.Pulse);
+        lights[button - 1].TurnOn(LightDuration());
+
+        if (button != sequence[index])
+        {
+            EndGame();
+            return;
         }
 
-        gameStateText.text = "Game over!";
+        index++;
+        if (index < sequence.Count) return;
+
+        state = GameState.Showing;
+    }
+
+    private void EndGame()
+    {
+        state = GameState.End;
+        int roundsCompleted = Mathf.Max(0, sequence.Count - 1);
+
+        InputManager.Instance.LongVibration();
+        audioSource.Play();
+
+        if (roundsCompleted > record)
+        {
+            record = roundsCompleted;
+        }
+
+        AwardTickets(roundsCompleted);
+        scoreText.text = "Round: " + roundsCompleted + "  Record: " + record;
+        gameStateText.text = "End. Round " + sequence.Count + "\nPress the right joystick";
+    }
+
+    private float LightDuration()
+    {
+        int level = Mathf.Max(0, sequence.Count - 1) / 3;
+        return 0.5f * Mathf.Pow(0.8f, level);
+    }
+
+    private float PauseDuration()
+    {
+        int level = Mathf.Max(0, sequence.Count - 1) / 3;
+        return 0.2f * Mathf.Pow(0.8f, level);
+    }
+
+    private void UpdateTexts()
+    {
+        scoreText.text = "Round: " + sequence.Count + "  Record: " + record;
+    }
+
+    private void AwardTickets(int roundsCompleted)
+    {
+        if (roundsCompleted <= 0) return;
+
+        PlayerController player = FindFirstObjectByType<PlayerController>();
+        if (player == null) return;
+        player.GiveTickets(roundsCompleted);
+    }
+
+    private void CancelGame()
+    {
+        if (gameCts == null) return;
+        gameCts.Cancel();
+        gameCts.Dispose();
+        gameCts = null;
+    }
+
+    private void OnDestroy()
+    {
+        CancelGame();
     }
 
     #region IMinigame
     public void SetupMinigame()
     {
-        score = 0;
-        scoreText.text = "0 Points";
-        canPress = false;
-        lost = false;
-        gameStateText.text = "...";
+        CancelGame();
+        sequence.Clear();
+        index = 0;
+        triggerHeld = false;
+        gripHeld = false;
+        state = GameState.Waiting;
+        scoreText.text = "Round: 0  Record: " + record;
+        gameStateText.text = "Press the right joystick";
 
-        foreach (GameObject colorLight in colorLights)
+        foreach (SimonLight light in lights)
         {
-            colorLight.SetActive(false);
+            if (light != null) light.TurnOff();
         }
     }
 
     public void ResetMinigame()
     {
-        StopAllCoroutines();
         SetupMinigame();
-        StartCoroutine(StartMinigameLoop());
     }
     #endregion
 }
