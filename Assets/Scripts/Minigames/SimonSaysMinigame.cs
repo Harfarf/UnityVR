@@ -20,15 +20,17 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     private bool gripHeld;
     private CancellationTokenSource gameCts;
     private AudioSource audioSource;
+    private bool isMinigameActive = false;
 
     private void Start()
     {
         audioSource = GetComponent<AudioSource>();
-        SetupMinigame();
     }
 
     private void Update()
     {
+        if (!isMinigameActive) return;
+
         if ((state == GameState.Waiting || state == GameState.End) && InputManager.Instance.GetInput(InputCommand.JoystickClickRight))
         {
             StartGame();
@@ -165,7 +167,8 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
 
         AwardTickets(roundsCompleted);
         scoreText.text = "Round: " + roundsCompleted + "  Record: " + record;
-        gameStateText.text = "End. Round " + sequence.Count + "\nPress the right joystick";
+        gameStateText.text = "End. Round " + sequence.Count + "\nReset to play again";
+        isMinigameActive = false;
     }
 
     private float LightDuration()
@@ -228,6 +231,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     public void ResetMinigame()
     {
         SetupMinigame();
+        isMinigameActive = true;
     }
     #endregion
 }
