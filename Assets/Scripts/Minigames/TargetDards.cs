@@ -26,8 +26,7 @@ public class TargetDards : MonoBehaviour, IMinigame
     }
     public void ResetMinigame()
     {
-        score = 0;
-        scoreText.text = "0 Points";
+        SetupMinigame();
 
         foreach (Throwable ball in allBalls)
         {

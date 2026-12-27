@@ -7,7 +7,8 @@ public class CansMinigame : MonoBehaviour, IMinigame
     [SerializeField] Throwable[] allBalls;
     [SerializeField] GameObject[] allCans;
     [SerializeField] TextMeshPro scoreText;
-    private Dictionary<GameObject, Transform> cansPositions;
+    private Dictionary<GameObject, Vector3> cansPositions;
+    private Dictionary<GameObject, Quaternion> cansRotations;
     int score = 0;
 
 
@@ -25,10 +26,14 @@ public class CansMinigame : MonoBehaviour, IMinigame
     #region IMinigame
     public void SetupMinigame()
     {
+        score = 0;
         scoreText.text = "0 Points";
+        cansPositions = new Dictionary<GameObject, Vector3>();
+        cansRotations = new Dictionary<GameObject, Quaternion>();
         foreach (GameObject can in allCans)
         {
-            cansPositions[can] = can.transform;
+            cansPositions[can] = can.transform.position;
+            cansRotations[can] = can.transform.rotation;
         }
     }
     public void ResetMinigame()
@@ -38,8 +43,8 @@ public class CansMinigame : MonoBehaviour, IMinigame
 
         foreach (GameObject can in allCans)
         {
-            can.transform.position = cansPositions[can].position;
-            can.transform.rotation = cansPositions[can].rotation;
+            can.transform.position = cansPositions[can];
+            can.transform.rotation = cansRotations[can];
         }
         foreach (Throwable ball in allBalls)
         {
