@@ -18,7 +18,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     private int record;
     private bool triggerHeld;
     private bool gripHeld;
-    private CancellationTokenSource gameCts;
+    private CancellationTokenSource threadCancellationToken;
     private AudioSource audioSource;
     private bool isMinigameActive = false;
 
@@ -80,13 +80,13 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     private void StartGame()
     {
         CancelGame();
-        gameCts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+        threadCancellationToken = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
         state = GameState.Showing;
         sequence.Clear();
         index = 0;
         triggerHeld = false;
         gripHeld = false;
-        GameLoop(gameCts.Token);
+        GameLoop(threadCancellationToken.Token);
     }
 
     private async Awaitable GameLoop(CancellationToken token)
@@ -199,10 +199,10 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
 
     private void CancelGame()
     {
-        if (gameCts == null) return;
-        gameCts.Cancel();
-        gameCts.Dispose();
-        gameCts = null;
+        if (threadCancellationToken == null) return;
+        threadCancellationToken.Cancel();
+        threadCancellationToken.Dispose();
+        threadCancellationToken = null;
     }
 
     private void OnDestroy()

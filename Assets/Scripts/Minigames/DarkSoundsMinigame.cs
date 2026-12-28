@@ -1,3 +1,4 @@
+using System.Threading;
 using TMPro;
 using UnityEngine;
 
@@ -10,10 +11,8 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
     [SerializeField] Transform leftController;
 
     int score;
-    int round;
-    int runId;
+    CancellationTokenSource threadCancellationToken;
     GameObject currentRadio;
-    bool waitingAnswer;
     bool answered;
     bool canReplay;
     bool isMinigameActive;
@@ -33,63 +32,64 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
         if (!isMinigameActive || currentRadio != null) return;
         if (Vector3.Distance(Camera.main.transform.position, initPlatform.transform.position) > 2f) return;
 
-        PlayGame(runId);
+        PlayGame();
     }
 
-    private async Awaitable PlayGame(int id)
+    private async Awaitable PlayGame()
     {
-        score = 0;
-        totalReactionTime = 0f;
-        scoreText.text = "0 Points";
+        threadCancellationToken = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+        CancellationToken token = threadCancellationToken.Token;
 
-        for (round = 0; round < 5; round++)
+        try
         {
-            foreach (GameObject radio in allRadios)
+            score = 0;
+            totalReactionTime = 0f;
+            scoreText.text = "0 Points";
+
+            for (int round = 0; round < 5; round++)
             {
-                radio.GetComponent<AudioSource>().Stop();
-                radio.GetComponentInChildren<Light>().enabled = false;
-            }
-
-            currentRadio = allRadios[Random.Range(0, allRadios.Length)];
-            answered = false;
-            canReplay = true;
-            waitingAnswer = false;
-            float soundDuration = 2f - round * 0.25f;
-
-            await PlaySound(id, soundDuration);
-            if (id != runId) return;
-
-            waitingAnswer = true;
-            answerStartTime = Time.time;
-            while (!answered)
-            {
-                if (canReplay && InputManager.Instance.GetInput(InputCommand.PrimaryButtonRight))
+                foreach (GameObject radio in allRadios)
                 {
-                    canReplay = false;
-                    await PlaySound(id, soundDuration);
-                    if (id != runId) return;
+                    radio.GetComponent<AudioSource>().Stop();
+                    radio.GetComponentInChildren<Light>().enabled = false;
                 }
 
-                if (InputManager.Instance.GetInput(InputCommand.GripRight)) TrySelect(rightController);
-                if (InputManager.Instance.GetInput(InputCommand.GripLeft)) TrySelect(leftController);
+                currentRadio = allRadios[Random.Range(0, allRadios.Length)];
+                answered = false;
+                canReplay = true;
+                float soundDuration = 2f - round * 0.25f;
 
-                await Awaitable.NextFrameAsync();
-                if (id != runId) return;
+                await PlaySound(soundDuration, token);
+
+                answerStartTime = Time.time;
+                while (!answered)
+                {
+                    if (canReplay && InputManager.Instance.GetInput(InputCommand.PrimaryButtonRight))
+                    {
+                        canReplay = false;
+                        await PlaySound(soundDuration, token);
+                    }
+
+                    if (InputManager.Instance.GetInput(InputCommand.GripRight)) TrySelect(rightController);
+                    if (InputManager.Instance.GetInput(InputCommand.GripLeft)) TrySelect(leftController);
+
+                    await Awaitable.NextFrameAsync(token);
+                }
+
+                await Awaitable.WaitForSecondsAsync(1.5f, token);
             }
 
-            waitingAnswer = false;
-            await Awaitable.WaitForSecondsAsync(1.5f);
-            if (id != runId) return;
+            EndGame();
         }
-
-        EndGame();
+        catch (System.OperationCanceledException)
+        {
+        }
     }
 
-    private async Awaitable PlaySound(int id, float duration)
+    private async Awaitable PlaySound(float duration, CancellationToken token)
     {
         currentRadio.GetComponent<AudioSource>().Play();
-        await Awaitable.WaitForSecondsAsync(duration);
-        if (id != runId) return;
+        await Awaitable.WaitForSecondsAsync(duration, token);
         currentRadio.GetComponent<AudioSource>().Stop();
     }
 
@@ -101,38 +101,33 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
         {
             if (hit.transform == radio.transform || hit.transform.IsChildOf(radio.transform))
             {
-                SelectRadio(radio);
+                if (answered) return;
+
+                answered = true;
+                float reactionTime = Time.time - answerStartTime;
+                totalReactionTime += reactionTime;
+                Light correctLight = currentRadio.GetComponentInChildren<Light>();
+                correctLight.color = Color.green;
+                correctLight.enabled = true;
+
+                if (radio == currentRadio)
+                {
+                    score++;
+                    InputManager.Instance.TriggerVibration(0.6f);
+                    initPlatform.GetComponent<AudioSource>().Play();
+                }
+                else
+                {
+                    Light wrongLight = radio.GetComponentInChildren<Light>();
+                    wrongLight.color = Color.red;
+                    wrongLight.enabled = true;
+                    InputManager.Instance.TriggerVibration(0.3f);
+                }
+
+                scoreText.text = score + " Points  " + reactionTime.ToString("0.00") + "s";
                 return;
             }
         }
-    }
-
-    private void SelectRadio(GameObject radio)
-    {
-        if (!waitingAnswer || answered) return;
-
-        answered = true;
-        float reactionTime = Time.time - answerStartTime;
-        totalReactionTime += reactionTime;
-        Light correctLight = currentRadio.GetComponentInChildren<Light>();
-        correctLight.color = Color.green;
-        correctLight.enabled = true;
-
-        if (radio == currentRadio)
-        {
-            score++;
-            InputManager.Instance.TriggerVibration(0.6f);
-            initPlatform.GetComponent<AudioSource>().Play();
-        }
-        else
-        {
-            Light wrongLight = radio.GetComponentInChildren<Light>();
-            wrongLight.color = Color.red;
-            wrongLight.enabled = true;
-            InputManager.Instance.TriggerVibration(0.3f);
-        }
-
-        scoreText.text = score + " Points  " + reactionTime.ToString("0.00") + "s";
     }
 
     private void EndGame()
@@ -154,14 +149,26 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
         player.GiveTickets(score);
     }
 
+    private void CancelGame()
+    {
+        if (threadCancellationToken == null) return;
+        threadCancellationToken.Cancel();
+        threadCancellationToken.Dispose();
+        threadCancellationToken = null;
+    }
+
+    private void OnDestroy()
+    {
+        CancelGame();
+    }
+
     #region IMinigame
     public void SetupMinigame()
     {
+        CancelGame();
         score = 0;
-        round = 0;
         totalReactionTime = 0f;
         currentRadio = null;
-        waitingAnswer = false;
         answered = false;
         canReplay = false;
         scoreText.text = "0 Points";
@@ -175,7 +182,6 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
 
     public void ResetMinigame()
     {
-        runId++;
         SetupMinigame();
         isMinigameActive = true;
         scoreText.text = "Stand on the platform";
