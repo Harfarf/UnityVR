@@ -6831,7 +6831,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 2
-  m_Color: {r: 1, g: 0.6778085, b: 0.10196078, a: 1}
+  m_Color: {r: 1, g: 0.4224254, b: 0.10196078, a: 1}
   m_Intensity: 1
   m_Range: 0.27
   m_SpotAngle: 30
@@ -15069,7 +15069,7 @@ MonoBehaviour:
   - {fileID: 2169568202}
   scoreText: {fileID: 954765726}
   gameStateText: {fileID: 1183128518}
-  twoHandsMode: 1
+  twoHandsMode: 0
 --- !u!82 &1958074935
 AudioSource:
   m_ObjectHideFlags: 0

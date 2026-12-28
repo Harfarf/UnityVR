@@ -18,6 +18,8 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     private int score;
     private bool triggerHeld;
     private bool gripHeld;
+    private float triggerReleasedAt;
+    private float gripReleasedAt;
     private CancellationTokenSource threadCancellationToken;
     private AudioSource audioSource;
     private bool isMinigameActive = false;
@@ -35,6 +37,46 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
         {
             StartGame();
             return;
+        }
+
+        float leftTrigger = InputManager.Instance.GetFloat(InputCommand.TriggerLeft);
+        float rightTrigger = InputManager.Instance.GetFloat(InputCommand.TriggerRight);
+        float triggerValue = Mathf.Max(leftTrigger, rightTrigger);
+        bool triggerPressedNow = false;
+        if (triggerValue > 0.8f)
+        {
+            triggerPressedNow = !triggerHeld;
+            triggerHeld = true;
+            triggerReleasedAt = 0f;
+        }
+        else if (triggerHeld && triggerValue < 0.2f)
+        {
+            if (triggerReleasedAt == 0f) triggerReleasedAt = Time.time;
+            if (Time.time - triggerReleasedAt >= 0.25f) triggerHeld = false;
+        }
+        else
+        {
+            triggerReleasedAt = 0f;
+        }
+
+        float gripValue = twoHandsMode
+            ? InputManager.Instance.GetFloat(InputCommand.GripRight)
+            : Mathf.Max(InputManager.Instance.GetFloat(InputCommand.GripLeft), InputManager.Instance.GetFloat(InputCommand.GripRight));
+        bool gripPressedNow = false;
+        if (gripValue > 0.8f)
+        {
+            gripPressedNow = !gripHeld;
+            gripHeld = true;
+            gripReleasedAt = 0f;
+        }
+        else if (gripHeld && gripValue < 0.2f)
+        {
+            if (gripReleasedAt == 0f) gripReleasedAt = Time.time;
+            if (Time.time - gripReleasedAt >= 0.25f) gripHeld = false;
+        }
+        else
+        {
+            gripReleasedAt = 0f;
         }
 
         if (state != GameState.Repeating) return;
@@ -55,26 +97,14 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
         {
             Press(4, InputCommand.SecondaryButtonLeft);
         }
-
-        float leftTrigger = InputManager.Instance.GetFloat(InputCommand.TriggerLeft);
-        float rightTrigger = InputManager.Instance.GetFloat(InputCommand.TriggerRight);
-        float triggerValue = Mathf.Max(leftTrigger, rightTrigger);
-        bool triggerPressed = triggerValue > 0.8f;
-        if (triggerPressed && !triggerHeld)
+        if (triggerPressedNow)
         {
             Press(5, rightTrigger >= leftTrigger ? InputCommand.TriggerRight : InputCommand.TriggerLeft);
         }
-        triggerHeld = triggerPressed;
-
-        float gripValue = twoHandsMode
-            ? InputManager.Instance.GetFloat(InputCommand.GripRight)
-            : Mathf.Max(InputManager.Instance.GetFloat(InputCommand.GripLeft), InputManager.Instance.GetFloat(InputCommand.GripRight));
-        bool gripPressed = gripValue > 0.8f;
-        if (gripPressed && !gripHeld)
+        if (gripPressedNow)
         {
             Press(6, InputCommand.GripRight);
         }
-        gripHeld = gripPressed;
     }
 
     private void StartGame()
@@ -86,6 +116,8 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
         index = 0;
         triggerHeld = false;
         gripHeld = false;
+        triggerReleasedAt = 0f;
+        gripReleasedAt = 0f;
         GameLoop(threadCancellationToken.Token);
     }
 
@@ -221,6 +253,8 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
         index = 0;
         triggerHeld = false;
         gripHeld = false;
+        triggerReleasedAt = 0f;
+        gripReleasedAt = 0f;
         state = GameState.Waiting;
         scoreText.text = "Round: 0 \nBest Score: " + score;
         gameStateText.text = "Press the right joystick to Start";
