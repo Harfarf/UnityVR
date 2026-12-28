@@ -7,6 +7,7 @@ public class SimonLight : MonoBehaviour
     private Material panelMaterial;
     private AudioSource audioSource;
     private GameObject lightObject;
+    private int turnId;
 
     private void Awake()
     {
@@ -19,6 +20,8 @@ public class SimonLight : MonoBehaviour
 
     public async Awaitable TurnOn(float duration)
     {
+        turnId++;
+        int currentTurn = turnId;
         panelMaterial.EnableKeyword("_EMISSION");
         panelMaterial.SetColor("_EmissionColor", emissionColor * 2f);
         if (lightObject != null) lightObject.SetActive(true);
@@ -26,6 +29,7 @@ public class SimonLight : MonoBehaviour
 
         await Awaitable.WaitForSecondsAsync(duration);
 
+        if (currentTurn != turnId) return;
         TurnOff();
     }
 

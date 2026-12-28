@@ -10,12 +10,12 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     [SerializeField] private SimonLight[] lights;
     [SerializeField] private TextMeshPro scoreText;
     [SerializeField] private TextMeshPro gameStateText;
-    [SerializeField] private bool twoHandsMode = true;
+    [SerializeField] private bool twoHandsMode = false;
 
     private readonly List<int> sequence = new List<int>();
     private GameState state = GameState.Waiting;
     private int index;
-    private int record;
+    private int score;
     private bool triggerHeld;
     private bool gripHeld;
     private CancellationTokenSource threadCancellationToken;
@@ -56,13 +56,13 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
             Press(4, InputCommand.SecondaryButtonLeft);
         }
 
-        float triggerValue = twoHandsMode
-            ? InputManager.Instance.GetFloat(InputCommand.TriggerLeft)
-            : Mathf.Max(InputManager.Instance.GetFloat(InputCommand.TriggerLeft), InputManager.Instance.GetFloat(InputCommand.TriggerRight));
+        float leftTrigger = InputManager.Instance.GetFloat(InputCommand.TriggerLeft);
+        float rightTrigger = InputManager.Instance.GetFloat(InputCommand.TriggerRight);
+        float triggerValue = Mathf.Max(leftTrigger, rightTrigger);
         bool triggerPressed = triggerValue > 0.8f;
         if (triggerPressed && !triggerHeld)
         {
-            Press(5, twoHandsMode ? InputCommand.TriggerLeft : InputCommand.TriggerRight);
+            Press(5, rightTrigger >= leftTrigger ? InputCommand.TriggerRight : InputCommand.TriggerLeft);
         }
         triggerHeld = triggerPressed;
 
@@ -112,6 +112,9 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
                 }
 
                 if (state == GameState.End) return;
+
+                await Awaitable.WaitForSecondsAsync(LightDuration(), token);
+                await Awaitable.WaitForSecondsAsync(1f, token);
             }
         }
         catch (System.OperationCanceledException)
@@ -160,13 +163,13 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
         InputManager.Instance.LongVibration();
         audioSource.Play();
 
-        if (roundsCompleted > record)
+        if (roundsCompleted > score)
         {
-            record = roundsCompleted;
+            score = roundsCompleted;
         }
 
         AwardTickets(roundsCompleted);
-        scoreText.text = "Round: " + roundsCompleted + "  Record: " + record;
+        scoreText.text = "Round: " + roundsCompleted + "\nBest Score: " + score;
         gameStateText.text = "End. Round " + sequence.Count + "\nReset to play again";
         isMinigameActive = false;
     }
@@ -185,7 +188,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
 
     private void UpdateTexts()
     {
-        scoreText.text = "Round: " + sequence.Count + "  Record: " + record;
+        scoreText.text = "Round: " + sequence.Count + "\nBest Score: " + score;
     }
 
     private void AwardTickets(int roundsCompleted)
@@ -219,7 +222,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
         triggerHeld = false;
         gripHeld = false;
         state = GameState.Waiting;
-        scoreText.text = "Round: 0  Record: " + record;
+        scoreText.text = "Round: 0 \nBest Score: " + score;
         gameStateText.text = "Press the right joystick to Start";
 
         foreach (SimonLight light in lights)
