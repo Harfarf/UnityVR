@@ -194,7 +194,7 @@ GameObject:
   - component: {fileID: 7582379181574653629}
   - component: {fileID: 3643278075866791120}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -234,8 +234,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.373642, y: 8.72912, z: 3.7374125}
-  m_Center: {x: -0.2239151, y: 4.373208, z: -0.26474905}
+  m_Size: {x: 4.2791348, y: 8.72912, z: 3.7374125}
+  m_Center: {x: -0.6766615, y: 4.373208, z: -0.26474902}
 --- !u!1001 &380855958991148270
 PrefabInstance:
   m_ObjectHideFlags: 0

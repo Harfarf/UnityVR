@@ -1288,6 +1288,7 @@ GameObject:
   - component: {fileID: 115047968}
   - component: {fileID: 115047970}
   - component: {fileID: 115047969}
+  - component: {fileID: 115047971}
   m_Layer: 0
   m_Name: WoodenPlatform
   m_TagString: Untagged
@@ -1374,6 +1375,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 115047967}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &115047971
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 115047967}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &122818600
 GameObject:
   m_ObjectHideFlags: 0
@@ -3105,7 +3127,7 @@ Light:
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 3.6
+  m_Intensity: 2
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -7215,6 +7237,7 @@ GameObject:
   - component: {fileID: 919008787}
   - component: {fileID: 919008789}
   - component: {fileID: 919008788}
+  - component: {fileID: 919008791}
   m_Layer: 0
   m_Name: SensorLeft
   m_TagString: VRcontroller
@@ -7252,7 +7275,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -7266,6 +7289,33 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 919008786}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!54 &919008791
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919008786}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1001 &937158831
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7438,7 +7488,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 954765724}
   m_LocalRotation: {x: 0.0001862144, y: 0.9997602, z: -0.019769324, w: 0.009417193}
-  m_LocalPosition: {x: 0, y: 0, z: -10.415832}
+  m_LocalPosition: {x: 0, y: 0, z: -10.13}
   m_LocalScale: {x: 0.40122867, y: 0.38095966, z: 0.09885444}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7446,7 +7496,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 2.266, y: 178.921, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.36617473, y: 7.49}
+  m_AnchoredPosition: {x: 0.36, y: 0.26}
   m_SizeDelta: {x: 29.918, y: 3.658}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &954765726
@@ -9458,7 +9508,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: -4.222624}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -13098,6 +13148,7 @@ GameObject:
   - component: {fileID: 1744702218}
   - component: {fileID: 1744702220}
   - component: {fileID: 1744702219}
+  - component: {fileID: 1744702221}
   m_Layer: 0
   m_Name: SensorRight
   m_TagString: VRcontroller
@@ -13135,7 +13186,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -13149,6 +13200,33 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1744702217}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!54 &1744702221
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1744702217}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &1746135555 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5173399475429060569, guid: cffb60b170d936543be1a7fac58ea989, type: 3}
@@ -19414,27 +19492,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 199190856916235013, guid: f0b8f6fcbbcaf9d4e83dfbbfc0f25d90, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.27875
+      value: 0.19399329
       objectReference: {fileID: 0}
     - target: {fileID: 199190856916235013, guid: f0b8f6fcbbcaf9d4e83dfbbfc0f25d90, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.27875
+      value: 0.19399329
       objectReference: {fileID: 0}
     - target: {fileID: 199190856916235013, guid: f0b8f6fcbbcaf9d4e83dfbbfc0f25d90, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.27875
+      value: 0.19399329
       objectReference: {fileID: 0}
     - target: {fileID: 199190856916235013, guid: f0b8f6fcbbcaf9d4e83dfbbfc0f25d90, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -53.814518
+      value: -42.513
       objectReference: {fileID: 0}
     - target: {fileID: 199190856916235013, guid: f0b8f6fcbbcaf9d4e83dfbbfc0f25d90, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.034
+      value: 0.051
       objectReference: {fileID: 0}
     - target: {fileID: 199190856916235013, guid: f0b8f6fcbbcaf9d4e83dfbbfc0f25d90, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -18.07
+      value: -18.598
       objectReference: {fileID: 0}
     - target: {fileID: 199190856916235013, guid: f0b8f6fcbbcaf9d4e83dfbbfc0f25d90, type: 3}
       propertyPath: m_LocalRotation.w

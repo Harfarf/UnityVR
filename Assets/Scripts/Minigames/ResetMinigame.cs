@@ -45,9 +45,9 @@ public class ResetMinigame : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.transform.CompareTag(controllerTag))
+        if (other.CompareTag(controllerTag))
         {
             ResetingMinigame();
         }
