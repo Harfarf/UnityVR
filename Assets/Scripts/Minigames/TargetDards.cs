@@ -34,6 +34,7 @@ public class TargetDards : MonoBehaviour, IMinigame
     {
         gameEnded = true;
         isMinigameActive = false;
+        scoreText.text = "Game Over\n" + score + "Points";
 
         foreach (Throwable ball in allBalls)
         {
@@ -59,11 +60,12 @@ public class TargetDards : MonoBehaviour, IMinigame
     {
         score = 0;
         gameEnded = false;
-        scoreText.text = "0 Points";
+        scoreText.text = "";
     }
     public void ResetMinigame()
     {
         SetupMinigame();
+        scoreText.text = "0 Points";
 
         foreach (Throwable ball in allBalls)
         {

@@ -21,6 +21,7 @@ public class Throwable : MonoBehaviour
     private bool canCollide = true;
     private bool hasBeenGrabbed;
     private bool hasBeenReleased;
+    private bool hitTarget;
     public bool IsThrowFinished { get; private set; }
 
     [SerializeField] private bool hasVibration = true;
@@ -40,6 +41,7 @@ public class Throwable : MonoBehaviour
             grab.selectExited.AddListener(_ =>
             {
                 if (hasBeenGrabbed) hasBeenReleased = true;
+                if (hasBeenReleased && hitTarget) IsThrowFinished = true;
             });
         }
     }
@@ -63,6 +65,7 @@ public class Throwable : MonoBehaviour
         canCollide = true;
         hasBeenGrabbed = false;
         hasBeenReleased = false;
+        hitTarget = false;
         IsThrowFinished = false;
     }
 
@@ -84,7 +87,6 @@ public class Throwable : MonoBehaviour
             }
         }
 
-        bool hitTarget = false;
         foreach (CollisionEvent cEvent in collisionEvents)
         {
             if (canCollide && (collision.gameObject.name == cEvent.collisionName))

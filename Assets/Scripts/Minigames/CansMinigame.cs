@@ -45,7 +45,7 @@ public class CansMinigame : MonoBehaviour, IMinigame
         isMinigameActive = false;
         int tickets = score;
         if (score >= allCans.Length) tickets += 3;
-        scoreText.text = tickets + " Tickets";
+        scoreText.text = "Game Over\n" + score + "Points";
 
         foreach (Throwable ball in allBalls)
         {
@@ -71,7 +71,7 @@ public class CansMinigame : MonoBehaviour, IMinigame
     {
         score = 0;
         gameEnded = false;
-        scoreText.text = "0 Points";
+        scoreText.text = "";
         cansPositions = new Dictionary<GameObject, Vector3>();
         cansRotations = new Dictionary<GameObject, Quaternion>();
         foreach (GameObject can in allCans)
