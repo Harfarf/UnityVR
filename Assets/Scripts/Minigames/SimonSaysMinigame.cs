@@ -137,7 +137,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     {
         if (state != GameState.Repeating) return;
 
-        InputManager.Instance.TrigerVibration(command, VibrationType.Pulse);
+        InputManager.Instance.TrigerVibration(command);
         lights[button - 1].TurnOn(LightDuration());
 
         if (button != sequence[index])
@@ -220,7 +220,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
         gripHeld = false;
         state = GameState.Waiting;
         scoreText.text = "Round: 0  Record: " + record;
-        gameStateText.text = "Press the right joystick";
+        gameStateText.text = "Press the right joystick to Start";
 
         foreach (SimonLight light in lights)
         {

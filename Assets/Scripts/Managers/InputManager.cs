@@ -1,11 +1,8 @@
-using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
-using static UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics.HapticsUtility;
 
 [System.Serializable]
 public enum InputCommand
@@ -29,12 +26,6 @@ public enum XRController
 {
     Left,
     Right
-}
-public enum  VibrationType
-{
-    Pulse,
-    Heartbeat,
-    Ramp
 }
 
 public class InputManager : Singleton<InputManager>
@@ -186,7 +177,7 @@ public class InputManager : Singleton<InputManager>
 
 
 
-
+    //------------------------- VR Haptics
 
     public void TriggerVibration(float amplitude)
     {
@@ -200,36 +191,15 @@ public class InputManager : Singleton<InputManager>
         rightController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.8f, 0.6f);
         leftController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.8f, 0.6f);
     }
-    public void TrigerVibration(InputCommand command, VibrationType vibrationType)
+    public void TrigerVibration(InputCommand command)
     {
         XRController controller = GetControllerByInput(command);
-        switch (vibrationType)
-        {
-            case VibrationType.Pulse:
-                if (controller == XRController.Right) rightController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.5f, 0.1f);
-                else leftController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.5f, 0.1f);
-            break;
-            case VibrationType.Heartbeat:
-                
-            break;
-            case VibrationType.Ramp:
-                
-            break;
-        }
-
-        //try
-        //{
-        //    await ExecuteVibration();
-        //}
-        //catch (OperationCanceledException) {}
+        if (controller == XRController.Right) rightController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.5f, 0.1f);
+        else leftController.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.5f, 0.1f);
     }
 
 
-
-
-
-
-
+    //------------------------- VR Inputs
 
     XRController GetControllerByInput(InputCommand command)
     {
@@ -256,7 +226,7 @@ public class InputManager : Singleton<InputManager>
         float hz = 0;
 
         if (displays.Count > 0) displays[0].TryGetDisplayRefreshRate(out hz);
-        string deviceInfo = $"Modelo: {model} · Mando: {controllerName} · {hz} Hz";
+        string deviceInfo = $"Model: {model} · Controller: {controllerName} · {hz} Hz";
         return deviceInfo;
     }
 

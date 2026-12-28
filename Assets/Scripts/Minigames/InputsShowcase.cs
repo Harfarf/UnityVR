@@ -15,12 +15,12 @@ public class InputsShowcase : MonoBehaviour
         if (InputManager.Instance.IsPressed(InputCommand.PrimaryButtonLeft))
         {
             primaryButtonGameobject.GetComponent<MeshRenderer>().material.color = Color.green;
-            InputManager.Instance.TrigerVibration(InputCommand.PrimaryButtonLeft, VibrationType.Pulse);
+            InputManager.Instance.TrigerVibration(InputCommand.PrimaryButtonLeft);
         }
         else if (InputManager.Instance.IsPressed(InputCommand.PrimaryButtonRight))
         {
             primaryButtonGameobject.GetComponent<MeshRenderer>().material.color = Color.green;
-            InputManager.Instance.TrigerVibration(InputCommand.PrimaryButtonRight, VibrationType.Pulse);
+            InputManager.Instance.TrigerVibration(InputCommand.PrimaryButtonRight);
         }
         else primaryButtonGameobject.GetComponent<MeshRenderer>().material.color = Color.white;
 
@@ -28,12 +28,12 @@ public class InputsShowcase : MonoBehaviour
         if (InputManager.Instance.IsPressed(InputCommand.JoystickClickLeft))
         {
             joystickClickGameobject.GetComponent<MeshRenderer>().material.color = Color.green;
-            InputManager.Instance.TrigerVibration(InputCommand.JoystickClickLeft, VibrationType.Pulse);
+            InputManager.Instance.TrigerVibration(InputCommand.JoystickClickLeft);
         }
         else if (InputManager.Instance.IsPressed(InputCommand.JoystickClickRight))
         {
             joystickClickGameobject.GetComponent<MeshRenderer>().material.color = Color.green;
-            InputManager.Instance.TrigerVibration(InputCommand.JoystickClickRight, VibrationType.Pulse);
+            InputManager.Instance.TrigerVibration(InputCommand.JoystickClickRight);
         }
         else joystickClickGameobject.GetComponent<MeshRenderer>().material.color = Color.white;
 
