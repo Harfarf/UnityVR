@@ -118,7 +118,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
         gripHeld = false;
         triggerReleasedAt = 0f;
         gripReleasedAt = 0f;
-        GameLoop(threadCancellationToken.Token);
+        _ = GameLoop(threadCancellationToken.Token);
     }
 
     private async Awaitable GameLoop(CancellationToken token)
@@ -173,7 +173,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
         if (state != GameState.Repeating) return;
 
         InputManager.Instance.TrigerVibration(command);
-        lights[button - 1].TurnOn(LightDuration());
+        _ = lights[button - 1].TurnOn(LightDuration());
 
         if (button != sequence[index])
         {

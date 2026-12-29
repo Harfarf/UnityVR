@@ -32,7 +32,7 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
         if (!isMinigameActive || currentRadio != null) return;
         if (Vector3.Distance(Camera.main.transform.position, initPlatform.transform.position) > 2f) return;
 
-        PlayGame();
+        _ = PlayGame();
     }
 
     private async Awaitable PlayGame()
