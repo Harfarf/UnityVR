@@ -11930,6 +11930,10 @@ PrefabInstance:
       value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 4626666903383812946, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 4626666903383812946, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
       propertyPath: InitialModule.startColor.minMaxState
       value: 3
       objectReference: {fileID: 0}
@@ -13182,8 +13186,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4626666903383812946, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
+      propertyPath: prewarm
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4626666903383812946, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
       propertyPath: startDelay.scalar
-      value: 10
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4626666903383812946, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
       propertyPath: ColorModule.enabled
@@ -13191,11 +13199,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4626666903383812946, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
       propertyPath: startDelay.minScalar
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4626666903383812946, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
       propertyPath: startDelay.minMaxState
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4626666903383812946, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
       propertyPath: CollisionModule.enabled
@@ -13212,6 +13220,10 @@ PrefabInstance:
     - target: {fileID: 4626666903383812946, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
       propertyPath: InitialModule.startSize.minScalar
       value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4626666903383812946, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 4626666903383812946, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
       propertyPath: InitialModule.startColor.minMaxState
