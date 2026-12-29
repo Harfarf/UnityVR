@@ -45,7 +45,7 @@ public class CansMinigame : MonoBehaviour, IMinigame
         isMinigameActive = false;
         int tickets = score;
         if (score >= allCans.Length) tickets += 3;
-        scoreText.text = "Game Over\n" + score + "Points";
+        scoreText.text = "Game Over\n" + score + "Points\n"+ tickets + "Tickets";
 
         foreach (Throwable ball in allBalls)
         {
@@ -55,7 +55,6 @@ public class CansMinigame : MonoBehaviour, IMinigame
         if (tickets <= 0) return;
 
         PlayerController player = FindFirstObjectByType<PlayerController>();
-        if (player == null) return;
         player.GiveTickets(tickets);
     }
 

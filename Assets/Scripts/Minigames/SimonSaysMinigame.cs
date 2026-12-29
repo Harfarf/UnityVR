@@ -11,6 +11,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     [SerializeField] private TextMeshPro scoreText;
     [SerializeField] private TextMeshPro gameStateText;
     [SerializeField] private bool twoHandsMode = false;
+    [SerializeField] private AudioSource errorSFX;
 
     private readonly List<int> sequence = new List<int>();
     private GameState state = GameState.Waiting;
@@ -21,13 +22,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     private float triggerReleasedAt;
     private float gripReleasedAt;
     private CancellationTokenSource threadCancellationToken;
-    private AudioSource audioSource;
     private bool isMinigameActive = false;
-
-    private void Start()
-    {
-        audioSource = GetComponent<AudioSource>();
-    }
 
     private void Update()
     {
@@ -193,7 +188,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
         int roundsCompleted = Mathf.Max(0, sequence.Count - 1);
 
         InputManager.Instance.LongVibration();
-        audioSource.Play();
+        errorSFX.Play();
 
         if (roundsCompleted > score)
         {

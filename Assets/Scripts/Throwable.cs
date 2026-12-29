@@ -22,9 +22,9 @@ public class Throwable : MonoBehaviour
     private bool hasBeenReleased;
     private bool hitTarget;
     public bool IsThrowFinished { get; private set; }
+    private AudioSource audioSource;
 
     [SerializeField] private bool hasVibration = true;
-    [SerializeField] private bool hasSound = true;
     public CollisionEvent[] collisionEvents;
 
 
@@ -33,6 +33,7 @@ public class Throwable : MonoBehaviour
     {
         initialPosition = transform.position;
         initialRotation = transform.rotation;
+        audioSource = GetComponent<AudioSource>();
         XRGrabInteractable grab = GetComponent<XRGrabInteractable>();
         if (grab != null)
         {
@@ -77,11 +78,10 @@ public class Throwable : MonoBehaviour
             {
                 float strength = Mathf.Clamp01(speed / 8f);
                 if (hasVibration) InputManager.Instance.TriggerVibration(strength);
-                if (hasSound)
+                if (audioSource)
                 {
-                    AudioSource source = GetComponent<AudioSource>();
-                    source.volume = strength;
-                    source.Play();
+                    audioSource.volume = strength;
+                    audioSource.Play();
                 }
             }
         }
