@@ -282,6 +282,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Throwable_Dard
       objectReference: {fileID: 0}
+    - target: {fileID: 664047252603751182, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+      propertyPath: m_Mass
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 1601514366361651006, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
       propertyPath: minigame
       value: 5
@@ -357,7 +361,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3080453410619101838}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 318fe8f860b1bca4bb3989f704467ce6, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
