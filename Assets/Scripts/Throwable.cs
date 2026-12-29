@@ -67,6 +67,26 @@ public class Throwable : MonoBehaviour
         hasBeenReleased = false;
         hitTarget = false;
         IsThrowFinished = false;
+
+        Collider col = GetComponent<Collider>();
+        if (col != null) col.enabled = true;
+        foreach (MeshRenderer meshRenderer in GetComponentsInChildren<MeshRenderer>())
+        {
+            meshRenderer.enabled = true;
+        }
+    }
+
+    public void Pop()
+    {
+        if (audioSource != null) audioSource.Play();
+
+        foreach (MeshRenderer meshRenderer in GetComponentsInChildren<MeshRenderer>())
+        {
+            meshRenderer.enabled = false;
+        }
+
+        Collider col = GetComponent<Collider>();
+        if (col != null) col.enabled = false;
     }
 
     private void OnCollisionEnter(Collision collision)
