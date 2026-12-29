@@ -9,10 +9,12 @@ public class BalloonsMinigame : MonoBehaviour, IMinigame
     int score = 0;
     private bool gameEnded;
     private bool isMinigameActive;
+    private PlayerController player;
 
     void Start()
     {
         SetupMinigame();
+        player = FindFirstObjectByType<PlayerController>();
         foreach (Throwable ball in allDards)
         {
             ball.gameObject.SetActive(false);
@@ -44,8 +46,6 @@ public class BalloonsMinigame : MonoBehaviour, IMinigame
 
         if (score <= 0) return;
 
-        PlayerController player = FindFirstObjectByType<PlayerController>();
-        if (player == null) return;
         player.GiveTickets(score);
     }
 

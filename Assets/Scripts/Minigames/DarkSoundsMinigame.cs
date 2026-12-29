@@ -18,9 +18,11 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
     bool isMinigameActive;
     float answerStartTime;
     float totalReactionTime;
+    PlayerController player;
 
     private void Start()
     {
+        player = FindFirstObjectByType<PlayerController>();
         foreach (GameObject radio in allRadios)
         {
             radio.GetComponentInChildren<Light>().enabled = false;
@@ -144,8 +146,6 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
 
         if (score <= 0) return;
 
-        PlayerController player = FindFirstObjectByType<PlayerController>();
-        if (player == null) return;
         player.GiveTickets(score);
     }
 

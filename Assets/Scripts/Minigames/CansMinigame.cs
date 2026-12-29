@@ -12,10 +12,12 @@ public class CansMinigame : MonoBehaviour, IMinigame
     int score = 0;
     private bool gameEnded;
     private bool isMinigameActive;
+    private PlayerController player;
 
     private void Start()
     {
         SetupMinigame();
+        player = FindFirstObjectByType<PlayerController>();
         foreach (GameObject can in allCans)
         {
             can.GetComponent<Rigidbody>().Sleep();
@@ -54,7 +56,6 @@ public class CansMinigame : MonoBehaviour, IMinigame
 
         if (tickets <= 0) return;
 
-        PlayerController player = FindFirstObjectByType<PlayerController>();
         player.GiveTickets(tickets);
     }
 

@@ -8,10 +8,12 @@ public class TargetDards : MonoBehaviour, IMinigame
     int score = 0;
     private bool gameEnded;
     private bool isMinigameActive;
+    private PlayerController player;
 
     void Start()
     {
         SetupMinigame();
+        player = FindFirstObjectByType<PlayerController>();
         foreach (Throwable ball in allBalls)
         {
             ball.gameObject.SetActive(false);
@@ -43,8 +45,6 @@ public class TargetDards : MonoBehaviour, IMinigame
 
         if (score <= 0) return;
 
-        PlayerController player = FindFirstObjectByType<PlayerController>();
-        if (player == null) return;
         player.GiveTickets(score);
     }
 

@@ -23,6 +23,12 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     private float gripReleasedAt;
     private CancellationTokenSource threadCancellationToken;
     private bool isMinigameActive = false;
+    private PlayerController player;
+
+    private void Start()
+    {
+        player = FindFirstObjectByType<PlayerController>();
+    }
 
     private void Update()
     {
@@ -222,8 +228,6 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     {
         if (roundsCompleted <= 0) return;
 
-        PlayerController player = FindFirstObjectByType<PlayerController>();
-        if (player == null) return;
         player.GiveTickets(roundsCompleted);
     }
 
