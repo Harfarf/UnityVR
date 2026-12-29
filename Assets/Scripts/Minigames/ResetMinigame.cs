@@ -16,8 +16,14 @@ public class ResetMinigame : MonoBehaviour
 {
     [SerializeField] Minigames minigame;
     private string controllerTag = "VRcontroller";
+    private AudioSource audioSource;
 
 
+
+    private void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
 
     private void ResetingMinigame()
     {
@@ -49,6 +55,7 @@ public class ResetMinigame : MonoBehaviour
     {
         if (other.CompareTag(controllerTag))
         {
+            audioSource.Play();
             ResetingMinigame();
         }
     }
