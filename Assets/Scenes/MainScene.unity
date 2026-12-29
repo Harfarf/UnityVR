@@ -6831,9 +6831,9 @@ AudioSource:
   m_GameObject: {fileID: 902849431}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7020410864757860010, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
+  OutputAudioMixerGroup: {fileID: 2279604525811885049, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 16fba6d30ed741d4a9fdd6e79ee2f3ac, type: 3}
+  m_Resource: {fileID: 8300000, guid: 30fd479d5a8ce6140a07200b60d9e6f7, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -8801,9 +8801,9 @@ AudioSource:
   m_GameObject: {fileID: 1123815543}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7020410864757860010, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
+  OutputAudioMixerGroup: {fileID: 2279604525811885049, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 16fba6d30ed741d4a9fdd6e79ee2f3ac, type: 3}
+  m_Resource: {fileID: 8300000, guid: 6e92b6bc45046d542afd27bf7f824797, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -9856,9 +9856,9 @@ AudioSource:
   m_GameObject: {fileID: 1203136421}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7020410864757860010, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
+  OutputAudioMixerGroup: {fileID: 2279604525811885049, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 16fba6d30ed741d4a9fdd6e79ee2f3ac, type: 3}
+  m_Resource: {fileID: 8300000, guid: 24bec931f7d9d9a4ab28e48340e55a44, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -10593,9 +10593,9 @@ AudioSource:
   m_GameObject: {fileID: 1361084169}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7020410864757860010, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
+  OutputAudioMixerGroup: {fileID: 2279604525811885049, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 16fba6d30ed741d4a9fdd6e79ee2f3ac, type: 3}
+  m_Resource: {fileID: 8300000, guid: f3245b75764378d48a694d6b1bdc716a, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -11199,9 +11199,9 @@ AudioSource:
   m_GameObject: {fileID: 1420967833}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7020410864757860010, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
+  OutputAudioMixerGroup: {fileID: 2279604525811885049, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 16fba6d30ed741d4a9fdd6e79ee2f3ac, type: 3}
+  m_Resource: {fileID: 8300000, guid: 186707be047503c47ae3e2ff1e37ba3a, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -12959,9 +12959,9 @@ AudioSource:
   m_GameObject: {fileID: 1720602020}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7020410864757860010, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
+  OutputAudioMixerGroup: {fileID: 2279604525811885049, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 16fba6d30ed741d4a9fdd6e79ee2f3ac, type: 3}
+  m_Resource: {fileID: 8300000, guid: ee6c005927146ad4787576babdc35b55, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -14028,7 +14028,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 33
+  m_fontStyle: 17
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -14729,9 +14729,9 @@ AudioSource:
   m_GameObject: {fileID: 1945892693}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 7020410864757860010, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
+  OutputAudioMixerGroup: {fileID: 2279604525811885049, guid: f9a065237211d684b96d8f259039b8b0, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 16fba6d30ed741d4a9fdd6e79ee2f3ac, type: 3}
+  m_Resource: {fileID: 8300000, guid: 9363f82aec584184b9a39e97ad912303, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
