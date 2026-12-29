@@ -100,7 +100,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4838444139093620, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
       propertyPath: m_Name
-      value: Throwable_Ball Variant
+      value: Throwable_Ball
       objectReference: {fileID: 0}
     - target: {fileID: 4267593256010969379, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
       propertyPath: m_Radius
@@ -110,6 +110,10 @@ PrefabInstance:
       propertyPath: m_Center.y
       value: 0.23585291
       objectReference: {fileID: 0}
+    - target: {fileID: 5332288224601181289, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 42cc804dea9760040b3abf3b16d41715, type: 3}
     - target: {fileID: 8664053530827453834, guid: 8ab173d3797b3a4408f3df021933605e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -35.327
