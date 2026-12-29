@@ -71,7 +71,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d52ffba7f40ef6d4f88a03c695580cf8, type: 2}
+  - {fileID: 2100000, guid: ff37317d6fc323b42a91075e65cd154e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -382,5 +382,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Throwable
   hasVibration: 1
-  hasSound: 1
   collisionEvents: []
