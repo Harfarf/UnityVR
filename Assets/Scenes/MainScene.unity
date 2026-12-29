@@ -14661,7 +14661,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 755b569b11efdbb44865f72694fe225a, type: 2}
+  - {fileID: 2100000, guid: 2767bd5abb1d6184bbe474731756918b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14717,6 +14717,11 @@ BoxCollider:
 --- !u!1 &1662593467 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4356571878054343584, guid: f9fef648302a2984eb1b6dcf933f2d0a, type: 3}
+  m_PrefabInstance: {fileID: 6489147763656108523}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1987654321 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 7208509691784120413, guid: f9fef648302a2984eb1b6dcf933f2d0a, type: 3}
   m_PrefabInstance: {fileID: 6489147763656108523}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1665082165 stripped
@@ -15698,6 +15703,11 @@ MonoBehaviour:
   - {fileID: 1339509934}
   - {fileID: 1561500503}
   scoreText: {fileID: 1169117202}
+  rightController: {fileID: 330503378}
+  startZone: {fileID: 1676381122}
+  endZone: {fileID: 796613948}
+  sparkSFX: {fileID: 1987654321}
+  hoop: {fileID: 955453113}
 --- !u!1 &1737433239 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5315974238973508212, guid: cffb60b170d936543be1a7fac58ea989, type: 3}
@@ -16482,7 +16492,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 755b569b11efdbb44865f72694fe225a, type: 2}
+  - {fileID: 2100000, guid: 7888b7159e4766d42939ac7a395ae881, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
