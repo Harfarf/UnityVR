@@ -29,7 +29,7 @@ public class Throwable : MonoBehaviour
 
 
 
-    private void Start()
+    private void Awake()
     {
         initialPosition = transform.position;
         initialRotation = transform.rotation;

@@ -15,9 +15,9 @@ public class BalloonsMinigame : MonoBehaviour, IMinigame
     {
         SetupMinigame();
         player = FindFirstObjectByType<PlayerController>();
-        foreach (Throwable ball in allDards)
+        foreach (Throwable dard in allDards)
         {
-            ball.gameObject.SetActive(false);
+            dard.gameObject.SetActive(false);
         }
     }
 
@@ -25,9 +25,9 @@ public class BalloonsMinigame : MonoBehaviour, IMinigame
     {
         if (!isMinigameActive || gameEnded || allDards.Length == 0) return;
 
-        foreach (Throwable ball in allDards)
+        foreach (Throwable dard in allDards)
         {
-            if (ball == null || !ball.IsThrowFinished) return;
+            if (dard == null || !dard.IsThrowFinished) return;
         }
 
         EndGame();
@@ -39,9 +39,9 @@ public class BalloonsMinigame : MonoBehaviour, IMinigame
         isMinigameActive = false;
         scoreText.text = "Game Over\n" + score + "Points";
 
-        foreach (Throwable ball in allDards)
+        foreach (Throwable dard in allDards)
         {
-            ball.gameObject.SetActive(false);
+            dard.gameObject.SetActive(false);
         }
 
         if (score <= 0) return;
@@ -68,13 +68,10 @@ public class BalloonsMinigame : MonoBehaviour, IMinigame
         SetupMinigame();
         scoreText.text = "0 Points";
 
-        foreach (Throwable ball in allDards)
+        foreach (Throwable dard in allDards)
         {
-            if (ball != null)
-            {
-                ball.gameObject.SetActive(true);
-                ball.ResetThrow();
-            }
+            dard.gameObject.SetActive(true);
+            dard.ResetThrow();
         }
         foreach (Throwable balloon in allBalloons)
         {
