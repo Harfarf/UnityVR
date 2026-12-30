@@ -9,9 +9,9 @@ Al entrar al recinto, lo primero que se ve es la máquina de tickets y los table
 
 ## 1. Introducción
 
-La feria es un recinto a escala real. El jugador se mueve con el XR Origin, se acerca a cada caseta y la activa tocando el botón de reinicio con el mando. Cada caseta trabaja una capacidad del visor diferente. Al terminar una partida, los tickets se suman al marcador general y se guardan en un archivo Json.
+La feria es un recinto a escala real. El jugador se mueve con el XR Origin, se acerca a cada caseta y la activa tocando el botón de reinicio con el mando. Cada caseta trabaja una capacidad del hardware diferente. Al terminar una partida, los tickets se suman al marcador general y se guardan en un archivo Json.
 
-Cada caseta tiene un script que implementa la interfaz `IMinigame` (`SetupMinigame` y `ResetMinigame`). El input, la vibración y la detección del visor pasan por `InputManager`, que es un `Singleton`. La gestión de tickets la lleva `PlayerController` y se persisten con `DataManager`, también `Singleton`, serializando `PlayerData` a Json con `JsonUtility`. Los objetos lanzables comparten el script `Throwable`, que guarda un array de `CollisionEvent` donde cada evento tiene el nombre del objeto con el que choca y un `UnityEvent` que añade la puntuación.
+Cada caseta tiene un script que implementa la interfaz `IMinigame` (`SetupMinigame` y `ResetMinigame`). El input, la vibración y la detección del dispositivo pasan por `InputManager`, que es un `Singleton`. La gestión de tickets la lleva `PlayerController` y se persisten con `DataManager`, también `Singleton`, serializando `PlayerData` a Json con `JsonUtility`. Los objetos lanzables comparten el script `Throwable`, que guarda un array de `CollisionEvent` donde cada evento tiene el nombre del objeto con el que choca y un `UnityEvent` que añade la puntuación.
 
 Casetas:
 
@@ -204,17 +204,17 @@ Para volver a jugar una caseta hay que tocar su botón de reinicio físicamente 
 
 
 
-## 5. Adaptación al visor
+## 5. Adaptación a las gafas VR
 
-El visor se detecta al inicio, en el `Start` de `PlayerController`. Ese script llama a `InputManager.GetDevice()` y escribe el resultado en un texto 3D. `GetDevice` lee tres datos:
+Las gafas se detectan al inicio, en el `Start` de `PlayerController`. Ese script llama a `InputManager.GetDevice()` y escribe el resultado en un texto 3D. `GetDevice` lee tres datos:
 
-- `SystemInfo.deviceModel`, el modelo del visor (en nuestro caso, Meta Quest 3S)
+- `SystemInfo.deviceModel`, el modelo de las gafas (en nuestro caso, Meta Quest 3S)
 - el nombre del mando derecho, con `InputDevices.GetDeviceAtXRNode(XRNode.RightHand)`
 - la frecuencia de refresco, pidiendo los `XRDisplaySubsystem` con `SubsystemManager.GetSubsystems` y llamando a `TryGetDisplayRefreshRate`
 
-En OpenXR están activos los perfiles de Quest, Quest 2, Quest Pro, Quest 3 y Quest 3S, y los perfiles de mando Oculus Touch, Quest Touch Plus y Quest Touch Pro. El mismo APK se instala en esos visores. El input de la feria usa las acciones genéricas de gatillo, grip, botones y joystick, que OpenXR traduce a cada mando. El texto de dispositivo muestra en qué visor y a qué Hz está corriendo la APK.
+En OpenXR están activos los perfiles de Quest, Quest 2, Quest Pro, Quest 3 y Quest 3S, y los perfiles de mando Oculus Touch, Quest Touch Plus y Quest Touch Pro. El mismo APK se instala en esos modelos. El input de la feria usa las acciones genéricas de gatillo, grip, botones y joystick, que OpenXR traduce a cada mando. El texto de dispositivo muestra en qué gafas y a qué Hz está corriendo la APK.
 
-En el visor, la APK usa el quality level `Mobile` (`Edit > Project Settings > Quality`). Ese nivel tiene asignado el URP Asset `Mobile_RPAsset`, con `Render Scale` 0,8. El scripting backend de Android es IL2CPP (`Edit > Project Settings > Player > Android > Other Settings > Configuration > Scripting Backend`).
+En las gafas VR, la APK usa el quality level `Mobile` (`Edit > Project Settings > Quality`). Ese nivel tiene asignado el URP Asset `Mobile_RPAsset`, con `Render Scale` 0,8. El scripting backend de Android es IL2CPP (`Edit > Project Settings > Player > Android > Other Settings > Configuration > Scripting Backend`).
 El mismo código funciona igual para cualquier dispositivo OpenXR, y el texto 3D colocado en el centro del escenario muestra el modelo, el mando y los Hz reales del dispositivo que se esté usando en ese momento.
 
 La iluminación de la feria está horneada. Todo lo que no se mueve (suelo, casetas, carpa, árboles y decorado) está marcado como Static, para que Unity pueda calcular de antemano su luz y sus sombras. El Directional Light está en modo Mixed y el resto de luces de color están en Baked. Al generar la iluminación se crean lightmaps y shadowmasks: los objetos estáticos reciben la luz indirecta y las sombras bakeadas, sin tener que calcularlas todas en tiempo real. Los objetos que sí se mueven, como latas, pelotas y demás throwables, no pueden usar lightmaps, así que toman la luz de los Light Probe Groups colocados en la escena.
@@ -224,13 +224,13 @@ La iluminación de la feria está horneada. Todo lo que no se mueve (suelo, case
 
 ## 6. FPS medidos
 
-El contador de FPS está siempre visible junto a la información del visor. `FPScounter` guarda en un array de 30 posiciones el `Time.unscaledDeltaTime` de cada frame, usando el índice `i % 30`. El FPS es `30 / suma de esos 30 tiempos`. `PlayerController` escribe ese valor en el texto 3D en cada `Update`. Se usa `unscaledDeltaTime` para que la medida no dependa de `Time.timeScale`.
+El contador de FPS está siempre visible junto a la información del dispositivo. `FPScounter` guarda en un array de 30 posiciones el `Time.unscaledDeltaTime` de cada frame, usando el índice `i % 30`. El FPS es `30 / suma de esos 30 tiempos`. `PlayerController` escribe ese valor en el texto 3D en cada `Update`. Se usa `unscaledDeltaTime` para que la medida no dependa de `Time.timeScale`.
 
-| Visor | FPS medidos |
+| Dispositivo | FPS medidos |
 | --- | --- |
 | Meta Quest 3S | 72 FPS estables |
 
-En Quest 3S el visor iba a 72 Hz y el contador se mantenía en 72 FPS durante el recorrido y las casetas. En la APK se usa la calidad Mobile, con render scale 0,8, y la iluminación de lo estático está horneada.
+En Quest 3S las gafas iban a 72 Hz y el contador se mantenía en 72 FPS durante el recorrido y las casetas. En la APK se usa la calidad Mobile, con render scale 0,8, y la iluminación de lo estático está horneada.
 
 
 
@@ -270,4 +270,4 @@ En Quest 3S el visor iba a 72 Hz y el contador se mantenía en 72 FPS durante el
 
 ## 9. Cómo probar el APK
 
-El APK está en `Builds/LuciaVR.apk`. Se instala en el visor con SideQuest o `adb install`.
+El APK está en `Builds/LuciaVR.apk`. Se instala en las gafas VR con SideQuest o `adb install`.
