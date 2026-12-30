@@ -10,7 +10,8 @@
 /[Tt]emp/
 /[Oo]bj/
 /[Bb]uild/
-/[Bb]uilds/
+/[Bb]uilds/*
+!/[Bb]uilds/*.apk
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 *.log
@@ -74,6 +75,7 @@ tmpinst-dir.stamp
 /*_BackUpThisFolder_ButDontShipItWithYourGame/
 /*_BurstDebugInformation_DoNotShip/
 *.apk
+!/[Bb]uilds/*.apk
 *.aab
 *.obb
 *.unitypackage
