@@ -109,6 +109,8 @@ Tickets = vidas restantes si se llega a la meta. Si se pierden las 3 vidas, 0 ti
 
 Hardware usado: pose del mando derecho, porque el aro sigue la posición y rotación de la mano, y vibración progresiva más descarga.
 
+Código: al reiniciar, `ParentUnparentHoopToHand` hace `SetParent` del aro al mando derecho. El aro sigue la pose de la mano y no se agarra con el grip. Al terminar, vuelve a su soporte. Los colliders de los 4 lados están en trigger, así que el toque se decide por distancia.
+
 ### 3.3 Torre de latas — Físicas
 
 Hay una pirámide de latas y hay que tirarlas lanzando pelotas.
@@ -223,7 +225,7 @@ El contador de FPS está siempre visible junto a la información del visor. Calc
 | --- | --- |
 | Meta Quest 3S | 72 FPS estables |
 
-En Quest 3S el visor iba a 72 Hz y el contador se mantenía en 72 FPS durante el recorrido y las casetas.
+En Quest 3S el visor iba a 72 Hz y el contador se mantenía en 72 FPS durante el recorrido y las casetas. En la APK se usa la calidad Mobile, con render scale 0,8, y la iluminación de lo estático está horneada.
 
 
 
@@ -234,7 +236,7 @@ En Quest 3S el visor iba a 72 Hz y el contador se mantenía en 72 FPS durante el
 
 **Input y vibración.** `InputManager` es un `Singleton`. Las casetas piden el input con el enum `InputCommand` (`GetInput` para botones, `GetFloat` para gatillo y grip). La vibración sale de `TriggerVibration`, `LongVibration` o `TrigerVibration`, que usan el `HapticImpulsePlayer` de cada mando.
 
-**Throwables.** Pelotas, dardos y latas usan `Throwable`. Al chocar con algo, el script compara el nombre del objeto con los `CollisionEvent` y, si coincide, dispara el `UnityEvent` asociado (sumar puntos, pinchar un globo, etc.). `IsThrowFinished` se considera `true` cuando el objeto se ha soltado tras agarrarlo y ha tocado el objetivo o el suelo. Las casetas de físicas recorren su array de throwables y su minijuego termina cuando todos han acabado el tiro.
+**Throwables.** Pelotas, dardos y latas usan `Throwable`. El agarre se lee con `XRGrabInteractable`: `selectEntered` marca `hasBeenGrabbed` y `selectExited` marca `hasBeenReleased`. Al chocar con algo, el script compara el nombre del objeto con los `CollisionEvent` y, si coincide, dispara el `UnityEvent` asociado (sumar puntos, pinchar un globo, etc.). `IsThrowFinished` se considera `true` cuando el objeto se ha soltado tras agarrarlo y ha tocado el objetivo o el suelo. Las casetas de físicas recorren su array de throwables y su minijuego termina cuando todos han acabado el tiro.
 
 **Tickets.** `PlayerController` suma los tickets y `DataManager` los guarda en `Data.json` dentro de `persistentDataPath`, serializando `PlayerData` con `JsonUtility`.
 
