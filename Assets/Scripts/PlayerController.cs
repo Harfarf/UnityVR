@@ -4,9 +4,13 @@ using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] TextMeshPro ticketsText;
+    [Header("DEVICE INFO")]
     [SerializeField] TextMeshPro deviceText;
     [SerializeField] TextMeshPro fpsText;
+    [Header("GAMEPLAY INFO")]
+    [SerializeField] TextMeshPro ticketsText;
+    [SerializeField] AudioSource finishSFX;
+
     public event Action<int> OnTicketsUpdated;
     public int playerTickets { get; private set; } = 0;
     private FPScounter fpsCounter;
@@ -39,5 +43,11 @@ public class PlayerController : MonoBehaviour
         PlayerData data = DataManager.Instance.LoadData();
         data.playerTickets = playerTickets;
         DataManager.Instance.SaveData(data);
+    }
+
+    public void OnMinigameFinishedSFX()
+    {
+        finishSFX.Stop();
+        finishSFX.Play();
     }
 }

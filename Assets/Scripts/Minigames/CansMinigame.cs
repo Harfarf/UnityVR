@@ -45,6 +45,7 @@ public class CansMinigame : MonoBehaviour, IMinigame
     {
         gameEnded = true;
         isMinigameActive = false;
+        player.OnMinigameFinishedSFX();
         int tickets = score;
         if (score >= allCans.Length) tickets += 3;
         scoreText.text = "Game Over\n" + score + "Points\n"+ tickets + "Tickets";

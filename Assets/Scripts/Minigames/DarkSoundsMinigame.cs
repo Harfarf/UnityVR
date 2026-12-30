@@ -141,6 +141,7 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
     {
         isMinigameActive = false;
         currentRadio = null;
+        player.OnMinigameFinishedSFX();
         scoreText.text = "Game over  " + (totalReactionTime / 5f).ToString("0.00") + "s";
 
         foreach (GameObject radio in allRadios)

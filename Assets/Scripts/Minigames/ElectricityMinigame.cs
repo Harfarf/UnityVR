@@ -117,6 +117,7 @@ public class ElectricityMinigame : MonoBehaviour, IMinigame
     {
         gameEnded = true;
         isMinigameActive = false;
+        player.OnMinigameFinishedSFX();
         ParentUnparentHoopToHand(false);
 
         int tickets = finished ? lives : 0;

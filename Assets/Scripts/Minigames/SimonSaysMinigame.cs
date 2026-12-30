@@ -195,6 +195,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
 
         InputManager.Instance.LongVibration();
         errorSFX.Play();
+        player.OnMinigameFinishedSFX();
 
         if (roundsCompleted > score)
         {

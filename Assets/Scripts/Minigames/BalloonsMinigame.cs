@@ -37,6 +37,7 @@ public class BalloonsMinigame : MonoBehaviour, IMinigame
     {
         gameEnded = true;
         isMinigameActive = false;
+        player.OnMinigameFinishedSFX();
         scoreText.text = "Game Over\n" + score + "Points";
 
         foreach (Throwable dard in allDards)

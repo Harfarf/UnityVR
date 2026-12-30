@@ -36,6 +36,7 @@ public class TargetDards : MonoBehaviour, IMinigame
     {
         gameEnded = true;
         isMinigameActive = false;
+        player.OnMinigameFinishedSFX();
         scoreText.text = "Game Over\n" + score + "Points";
 
         foreach (Throwable ball in allBalls)
