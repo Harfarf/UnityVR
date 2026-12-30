@@ -11,6 +11,8 @@ Al entrar al recinto, lo primero que se ve es la máquina de tickets y los table
 
 La feria es un recinto a escala real. El jugador se mueve con el XR Origin, se acerca a cada caseta y la activa tocando el botón de reinicio con el mando. Cada caseta trabaja una capacidad del visor diferente. Al terminar una partida, los tickets se suman al marcador general y se guardan en un archivo Json.
 
+Cada caseta tiene un script que implementa la interfaz `IMinigame` (`SetupMinigame` y `ResetMinigame`). El input, la vibración y la detección del visor pasan por `InputManager`, que es un `Singleton`. La gestión de tickets la lleva `PlayerController` y se persisten con `DataManager`, también `Singleton`, serializando `PlayerData` a Json con `JsonUtility`. Los objetos lanzables comparten el script `Throwable`, que guarda un array de `CollisionEvent` donde cada evento tiene el nombre del objeto con el que choca y un `UnityEvent` que añade la puntuación.
+
 Casetas:
 
 | Caseta | Capacidad del hardware |
@@ -81,6 +83,8 @@ Tickets = rondas superadas. El texto 3D muestra la ronda actual y el récord (`B
 
 Hardware usado: botones, gatillo, grip, vibración corta y larga, y audio de cada luz.
 
+Código: `SimonSaysMinigame` guarda la secuencia en una `List<int>` y el estado en el enum `GameState` (`Waiting`, `Showing`, `Repeating`, `End`). Mientras el estado no es `Repeating`, las pulsaciones se ignoran. La secuencia se reproduce con un `async Awaitable` y un `CancellationToken`, para poder cortarla al reiniciar. Cada `SimonLight` enciende la emisión del material, reproduce su nota y espera con `Awaitable.WaitForSecondsAsync`. El gatillo y el grip son analógicos: cuentan al pasar de 0,8 y no vuelven a contar hasta bajar de 0,2 durante 0,25 s, para no leer una pulsación mantenida como dos.
+
 ### 3.2 Alambre eléctrico — Hápticos y pose del mando
 
 Hay que llevar un aro por un alambre con curvas, de un poste al otro, sin tocarlo.
@@ -91,7 +95,15 @@ Hay que llevar un aro por un alambre con curvas, de un poste al otro, sin tocarl
 4. Si la distancia baja a 0,001 m o menos, cuenta un toque: se pierde una vida, suena el chispazo y hay vibración larga. Hay 1 segundo de margen antes de poder contar otro toque.
 5. La partida termina al llegar a la meta o al perder las 3 vidas.
 
-La distancia no se mide con un choque físico del aro contra el alambre. Cada frame se buscan los segmentos cercanos con `Physics.OverlapSphere` y se aproxima la distancia con `ClosestPoint`, yendo del lado del aro al alambre y volviendo, para quedarse con el lado más cercano.
+La distancia no se mide con un choque físico del aro contra el alambre. Cada frame, `CheckDistanceWithWires` lanza un `Physics.OverlapSphere` de 10 cm alrededor del centro del aro y solo compara con los 8 segmentos del array `allWires`. El aro tiene 4 lados en `hoopParts`. Para cada lado y cada segmento cercano se calcula la distancia y se guarda la menor.
+
+Unity da `Collider.ClosestPoint(punto)`, el punto de un collider más cercano a un punto dado. La distancia entre dos colliders se aproxima con varios `ClosestPoint` de ida y vuelta. El primer punto sale del centro del lado; el centro del lado queda lejos del punto real de contacto, así que hace falta un segundo ajuste:
+
+1. `segment.ClosestPoint(centro del lado)`: punto del alambre más cercano al centro del lado.
+2. `side.ClosestPoint(punto del alambre)`: punto del lado más cercano a ese punto del alambre.
+3. `segment.ClosestPoint(punto del lado)`: segundo ajuste, otra vez sobre el alambre, ahora desde el punto real del lado.
+
+Con cajas y cápsulas, esos dos ajustes bastan. La distancia es `Vector3.Distance` entre el punto del lado y el punto del alambre. Si el aro cruza el alambre, esa distancia baja a 0 y cuenta el toque. Hay 1 segundo de margen (`nextHitTime`) antes de poder perder otra vida.
 
 Tickets = vidas restantes si se llega a la meta. Si se pierden las 3 vidas, 0 tickets.
 
@@ -103,10 +115,12 @@ Hay una pirámide de latas y hay que tirarlas lanzando pelotas.
 
 1. Al reiniciar, las latas vuelven a su sitio y las pelotas aparecen en la mesa.
 2. Se coge una pelota con el grip y se lanza.
-3. Cada lata que cae suma puntos. El recuento lo hace la lata al tocar el collider colocado en el suelo de la caseta.
+3. Cada lata que cae suma puntos. El recuento lo hace la lata al tocar `CansCollider`, el collider colocado en el suelo de la caseta.
 4. Cuando todas las pelotas han terminado el lanzamiento, se acaba la partida.
 
-Las latas tienen una masa de 0,1 kg. Las pelotas y el resto de `throwables` tienen físicas: `Rigidbody` con masa 0,3 kg, interpolación y detección de colisión continua (`Continuous Dynamic`), para que un lanzamiento rápido no atraviese las latas. Las latas usan el Physics Material `Ice` (poca fricción y sin rebote) y los throwables usan `Bounce` (rebote 0,9).
+Para no contar dos veces la misma lata, cada lata lleva el script `Throwable`. En `OnCollisionEnter`, ese script recorre sus `CollisionEvent` y compara el nombre del objeto con el que ha chocado. Si coincide con `CansCollider`, dispara el UnityEvent de ese evento, que llama a `AddScore(1)` en la caseta. Tras el primer acierto, `canCollide` pasa a `false`, así que los rebotes siguientes de esa lata contra el mismo collider ya no suman. Al reiniciar, `ResetThrow` vuelve a poner `canCollide` en `true`. `CansMinigame` guarda las 10 latas en un array y, en `SetupMinigame`, copia su pose inicial a dos diccionarios: `Dictionary<GameObject, Vector3>` para la posición y `Dictionary<GameObject, Quaternion>` para la rotación. Al reiniciar se restauran esas poses, se anulan las velocidades y se llama a `Rigidbody.Sleep()`.
+
+El prefab de lata tiene masa 0,1 kg. En escena hay 10 latas: algunas conservan esa masa y otras tienen 0,5, 1, 2 o 3 kg, para que no todas caigan igual. Las pelotas de esta caseta tienen masa 0,15 kg. Las pelotas y el resto de `throwables` tienen físicas: `Rigidbody` con interpolación y detección de colisión continua (`Continuous Dynamic`), para que un lanzamiento rápido no atraviese las latas. Las latas usan el Physic Material `Ice` (poca fricción y sin rebote) y los throwables usan `Bounce` (rebote 0,9). El prefab genérico de throwable tiene masa 0,3 kg; los dardos, 0,2 kg.
 
 Al chocar, si el objeto se ha lanzado y la velocidad es al menos 0,4 m/s, suena el impacto con volumen `velocidad / 8`, limitado a 1. Si el choque es contra el suelo, también vibra con esa misma proporción.
 
@@ -134,6 +148,8 @@ Tickets = aciertos.
 
 Hardware usado: audio espacial 3D, pose del mando para apuntar, grip, botón A y vibración.
 
+Código: hay 8 radios en el array `allRadios`. La partida funciona en un `async Awaitable` con su `CancellationToken`. En cada ronda se elige una radio con `Random.Range`. La respuesta se detecta con el input del grip, izquierdo o derecho, leído con `InputManager.GetInput`, y con un `Physics.Raycast` desde la posición y el forward de ese mando, hasta 20 m. El botón A, también por input, permite repetir el sonido una vez. El tiempo de reacción se mide con `Time.time` desde que termina el sonido hasta que se elige radio.
+
 ### 3.5 Dianas — Caseta extra, físicas
 
 Esta caseta es una ampliación de la feria. Usa físicas, agarre y pose del mando.
@@ -146,6 +162,8 @@ Se lanzan los dardos o pelotas de la caseta contra la diana.
 4. Cuando todas las pelotas han sido lanzadas, se termina la partida.
 
 Tickets = puntos conseguidos.
+
+Código: cada throwable tiene tres `CollisionEvent`, uno por anillo: `CansTarget1` suma 1, `CansTarget2` suma 5 y `CansTarget3` suma 10. El mismo flag `canCollide` de `Throwable` hace que cada lanzable puntúe una sola vez. La partida acaba cuando todos los elementos de `allBalls` tienen `IsThrowFinished`.
 
 Hardware usado: físicas, agarre, pose del mando, sonido 3D de impacto y vibración al caer al suelo.
 
@@ -161,6 +179,8 @@ Se lanzan dardos para explotar globos.
 4. Cuando todos los dardos han sido lanzados, se acaba la partida.
 
 Tickets = globos explotados.
+
+Código: hay 4 dardos en `allDards` y 9 globos en `allBalloons`. Cuando el dardo choca con un globo, el `CollisionEvent` llama a `Pop` en el globo (apaga la malla y el collider, y reproduce un sonido) y a `AddScore(1)` en la caseta. `canCollide` evita que el mismo dardo sume dos veces.
 
 Hardware usado: físicas, agarre, pose del mando y sonido del pinchazo.
 
@@ -180,13 +200,13 @@ Para volver a jugar una caseta hay que tocar su botón de reinicio físicamente 
 
 ## 5. Adaptación al visor
 
-Al inicio, `PlayerController` obtiene mediante `InputManager.GetDevice()` la información del visor y la escribe en un texto 3D. Se lee:
+El visor se detecta al inicio, en el `Start` de `PlayerController`. Ese script llama a `InputManager.GetDevice()` y escribe el resultado en un texto 3D. `GetDevice` lee tres datos:
 
-- `SystemInfo.deviceModel`, el modelo del visor
+- `SystemInfo.deviceModel`, el modelo del visor (en nuestro caso, Meta Quest 3S)
 - el nombre del mando derecho, con `InputDevices.GetDeviceAtXRNode(XRNode.RightHand)`
-- la frecuencia de refresco del visor, con `XRDisplaySubsystem.TryGetDisplayRefreshRate`
+- la frecuencia de refresco, pidiendo los `XRDisplaySubsystem` con `SubsystemManager.GetSubsystems` y llamando a `TryGetDisplayRefreshRate`
 
-En OpenXR están activos los perfiles de Quest, Quest 2, Quest Pro, Quest 3 y Quest 3S, y los perfiles de mando Oculus Touch, Quest Touch Plus y Quest Touch Pro. Así el mismo APK puede instalarse en esos visores. El input de la feria usa las acciones genéricas de gatillo, grip, botones y joystick, que OpenXR traduce a cada mando.
+En OpenXR están activos los perfiles de Quest, Quest 2, Quest Pro, Quest 3 y Quest 3S, y los perfiles de mando Oculus Touch, Quest Touch Plus y Quest Touch Pro. El mismo APK se instala en esos visores. El input de la feria usa las acciones genéricas de gatillo, grip, botones y joystick, que OpenXR traduce a cada mando. El texto de dispositivo muestra en qué visor y a qué Hz está corriendo la APK.
 
 En el visor, la APK usa el perfil de calidad Mobile de URP, con escala de render 0,8.
 
@@ -211,7 +231,23 @@ En Quest 3S el visor iba a 72 Hz y el contador se mantenía en 72 FPS durante el
 
 
 
-## 7. Assets de terceros
+## 7. Código y estructuras
+
+**Casetas.** Cada script de minijuego implementa `IMinigame`, con `SetupMinigame` para colocar los valores iniciales y `ResetMinigame` para volver a jugar. En todas las casetas hay un objeto `Reset Minigame`. Cuando el mando, con tag `VRcontroller`, entra en su trigger, llama a `ResetMinigame` del script de esa caseta.
+
+**Input y vibración.** `InputManager` es un `Singleton`. Las casetas piden el input con el enum `InputCommand` (`GetInput` para botones, `GetFloat` para gatillo y grip). La vibración sale de `TriggerVibration`, `LongVibration` o `TrigerVibration`, que usan el `HapticImpulsePlayer` de cada mando.
+
+**Throwables.** Pelotas, dardos y latas usan `Throwable`. Al chocar con algo, el script compara el nombre del objeto con los `CollisionEvent` y, si coincide, dispara el `UnityEvent` asociado (sumar puntos, pinchar un globo, etc.). `IsThrowFinished` se considera `true` cuando el objeto se ha soltado tras agarrarlo y ha tocado el objetivo o el suelo. Las casetas de físicas recorren su array de throwables y su minijuego termina cuando todos han acabado el tiro.
+
+**Tickets.** `PlayerController` suma los tickets y `DataManager` los guarda en `Data.json` dentro de `persistentDataPath`, serializando `PlayerData` con `JsonUtility`.
+
+**FPS.** `FPScounter` guarda los últimos 30 tiempos de frame en un array y muestra la media.
+
+**Prefabs.** Lo que se repite en escena está guardado como prefab: `Can`, `Radio`, `Hoop`, `Balloon`, `RestartMinigame` y `Throwable`. De `Throwable` salen las variantes `Throwable_Ball`, `Throwable_Bear` y `Throwable_Dard`, que heredan el agarre, las físicas y los `CollisionEvent`, y cambian la malla, la masa o el sonido. El recinto usa también prefabs de decorado, como `Booth`, `circusTent` y `Tree`.
+
+
+
+## 8. Assets de terceros
 
 | Asset | Autor | Licencia / origen |
 | --- | --- | --- |
@@ -224,6 +260,6 @@ En Quest 3S el visor iba a 72 Hz y el contador se mantenía en 72 FPS durante el
 
 
 
-## 8. Cómo probar el APK
+## 9. Cómo probar el APK
 
 El APK está en `Builds/LuciaVR.apk`. Se instala en el visor con SideQuest o `adb install`.
