@@ -120,7 +120,7 @@ public class ElectricityMinigame : MonoBehaviour, IMinigame
         ParentUnparentHoopToHand(false);
 
         int tickets = finished ? lives : 0;
-        if (finished) scoreText.text = "Finish\n" + runTime.ToString("0.0") + "secs\n" + lives + " Lives\n" + tickets + " Tickets";
+        if (finished) scoreText.text = "Finish\n" + runTime.ToString("0.0") + " secs\n" + lives + " Lives\n" + tickets + " Tickets";
         else scoreText.text = "Game Over\n0 Tickets";
 
         if (tickets <= 0) return;
@@ -133,8 +133,8 @@ public class ElectricityMinigame : MonoBehaviour, IMinigame
         if (held)
         {
             hoop.SetParent(rightController, false);
-            hoop.localPosition = new Vector3(0f, 0f, 0.12f);
-            hoop.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+            hoop.localPosition = new Vector3(0f, 0f, 0.28f);
+            hoop.localRotation = Quaternion.Euler(0f, 180f, 90f);
         }
         else
         {
