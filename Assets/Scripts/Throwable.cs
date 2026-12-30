@@ -34,6 +34,7 @@ public class Throwable : MonoBehaviour
         initialPosition = transform.position;
         initialRotation = transform.rotation;
         audioSource = GetComponent<AudioSource>();
+        if (audioSource != null && audioSource.clip != null) audioSource.clip.LoadAudioData();
         XRGrabInteractable grab = GetComponent<XRGrabInteractable>();
         if (grab != null)
         {
@@ -98,9 +99,9 @@ public class Throwable : MonoBehaviour
             {
                 float strength = Mathf.Clamp01(speed / 8f);
                 if (hasVibration) InputManager.Instance.TriggerVibration(strength);
-                if (audioSource)
+                if (audioSource != null)
                 {
-                    audioSource.volume = strength;
+                    audioSource.volume = Mathf.Max(strength, 0.6f);
                     audioSource.Play();
                 }
             }

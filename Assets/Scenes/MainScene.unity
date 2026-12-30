@@ -241,7 +241,7 @@ GameObject:
   - component: {fileID: 14955223}
   m_Layer: 0
   m_Name: CansCollider
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5889,8 +5889,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 31.51
-  m_fontSizeBase: 31.51
+  m_fontSize: 31.12
+  m_fontSizeBase: 31.12
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -6002,8 +6002,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.212, y: 0.701}
-  m_SizeDelta: {x: 20, y: 5}
+  m_AnchoredPosition: {x: 0.1234, y: 0.83}
+  m_SizeDelta: {x: 22.0431, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &699266755
 GameObject:
@@ -14719,11 +14719,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4356571878054343584, guid: f9fef648302a2984eb1b6dcf933f2d0a, type: 3}
   m_PrefabInstance: {fileID: 6489147763656108523}
   m_PrefabAsset: {fileID: 0}
---- !u!82 &1987654321 stripped
-AudioSource:
-  m_CorrespondingSourceObject: {fileID: 7208509691784120413, guid: f9fef648302a2984eb1b6dcf933f2d0a, type: 3}
-  m_PrefabInstance: {fileID: 6489147763656108523}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1665082165 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5839200844678533229, guid: cffb60b170d936543be1a7fac58ea989, type: 3}
@@ -18112,6 +18107,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1985137285}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!82 &1987654321 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 7208509691784120413, guid: f9fef648302a2984eb1b6dcf933f2d0a, type: 3}
+  m_PrefabInstance: {fileID: 6489147763656108523}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2000178371 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4761215823656854109, guid: cffb60b170d936543be1a7fac58ea989, type: 3}
