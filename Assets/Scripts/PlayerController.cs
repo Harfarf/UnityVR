@@ -33,11 +33,11 @@ public class PlayerController : MonoBehaviour
     public void GiveTickets(int amount)
     {
         playerTickets += amount;
+        ticketsText.text = "Tickets:\n" + playerTickets;
+        OnTicketsUpdated?.Invoke(playerTickets);
+
         PlayerData data = DataManager.Instance.LoadData();
         data.playerTickets = playerTickets;
         DataManager.Instance.SaveData(data);
-        OnTicketsUpdated?.Invoke(playerTickets);
-
-        ticketsText.text = "Tickets \n" + playerTickets;
     }
 }

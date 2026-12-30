@@ -13,7 +13,7 @@ public class DataManager : Singleton<DataManager>
 {
     //save Data in JSON format
 
-    private string SavePath => Path.Combine(Application.dataPath, "Data.json"); //persistentDataPath better for a real game
+    private string SavePath => Path.Combine(Application.persistentDataPath, "Data.json");
 
     public void SaveData(PlayerData dataToSave)
     {
