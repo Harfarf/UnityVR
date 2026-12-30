@@ -9,6 +9,8 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
     [SerializeField] GameObject initPlatform;
     [SerializeField] Transform rightController;
     [SerializeField] Transform leftController;
+    [SerializeField] AudioClip correctClip;
+    [SerializeField] AudioClip wrongClip;
 
     int score;
     CancellationTokenSource threadCancellationToken;
@@ -19,6 +21,7 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
     float answerStartTime;
     float totalReactionTime;
     PlayerController player;
+    AudioSource correctSFX;
 
     private void Start()
     {
@@ -27,6 +30,7 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
         {
             radio.GetComponentInChildren<Light>().enabled = false;
         }
+        correctSFX = initPlatform.GetComponent<AudioSource>();
     }
 
     private void Update()
@@ -116,7 +120,7 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
                 {
                     score++;
                     InputManager.Instance.TriggerVibration(0.6f);
-                    initPlatform.GetComponent<AudioSource>().Play();
+                    correctSFX.PlayOneShot(correctClip);
                 }
                 else
                 {
@@ -124,6 +128,7 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
                     wrongLight.color = Color.red;
                     wrongLight.enabled = true;
                     InputManager.Instance.TriggerVibration(0.3f);
+                    correctSFX.PlayOneShot(wrongClip);
                 }
 
                 scoreText.text = score + " Points  " + reactionTime.ToString("0.00") + "s";

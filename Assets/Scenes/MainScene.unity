@@ -3464,6 +3464,8 @@ MonoBehaviour:
   initPlatform: {fileID: 1123815543}
   rightController: {fileID: 330503378}
   leftController: {fileID: 1472956070}
+  correctClip: {fileID: 8300000, guid: ee6c005927146ad4787576babdc35b55, type: 3}
+  wrongClip: {fileID: 8300000, guid: 6e92b6bc45046d542afd27bf7f824797, type: 3}
 --- !u!1001 &368522724
 PrefabInstance:
   m_ObjectHideFlags: 0
