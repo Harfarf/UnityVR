@@ -99,11 +99,16 @@ public class Throwable : MonoBehaviour
             {
                 float strength = Mathf.Clamp01(speed / 8f);
                 if (hasVibration) InputManager.Instance.TriggerVibration(strength);
-                if (audioSource != null)
-                {
-                    audioSource.volume = Mathf.Max(strength, 0.6f);
-                    audioSource.Play();
-                }
+            }
+        }
+
+        if (hasBeenGrabbed)
+        {
+            float speed = collision.relativeVelocity.magnitude;
+            if (speed >= 0.4f && audioSource != null)
+            {
+                audioSource.volume = Mathf.Clamp01(speed / 8f);
+                audioSource.Play();
             }
         }
 

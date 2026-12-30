@@ -14058,6 +14058,22 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 5655560920689385255, guid: c35fad310f6d25a46aa7ef26ffaf636b, type: 3}
+      propertyPath: m_text
+      value: 'Play minigames
+
+        &
+
+        Collect Tickets'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5655560920689385255, guid: c35fad310f6d25a46aa7ef26ffaf636b, type: 3}
+      propertyPath: m_fontSize
+      value: 22.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5655560920689385255, guid: c35fad310f6d25a46aa7ef26ffaf636b, type: 3}
+      propertyPath: m_fontStyle
+      value: 17
+      objectReference: {fileID: 0}
     - target: {fileID: 6635785948572567512, guid: c35fad310f6d25a46aa7ef26ffaf636b, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -19673,9 +19689,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df31663a43d262542ba6de3eb70754fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  ticketsText: {fileID: 1866400789}
   deviceText: {fileID: 906213575}
   fpsText: {fileID: 688288895}
+  ticketsText: {fileID: 1866400789}
   finishSFX: {fileID: 1341766982}
 --- !u!114 &2100000204
 MonoBehaviour:
