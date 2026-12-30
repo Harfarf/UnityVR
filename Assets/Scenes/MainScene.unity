@@ -966,6 +966,7 @@ MonoBehaviour:
   - {fileID: 53186266}
   - {fileID: 521685888}
   - {fileID: 762236044}
+  - {fileID: 176882496}
   scoreText: {fileID: 1399164469}
 --- !u!1 &106377898 stripped
 GameObject:
@@ -1539,7 +1540,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &159946011
 Transform:
@@ -1653,7 +1654,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &163100550
 Transform:
@@ -2030,6 +2031,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5599459248314634934, guid: 283af19eaae43f14d86b754067d6c5f7, type: 3}
   m_PrefabInstance: {fileID: 176647745}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &176882496 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2810183876587972238, guid: 5dc329c32ebd9ba40a9dd209aea6142d, type: 3}
+  m_PrefabInstance: {fileID: 736730506}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &180105783 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9187771976806021591, guid: cffb60b170d936543be1a7fac58ea989, type: 3}
@@ -2398,7 +2404,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &214750138
 Transform:
@@ -3551,7 +3557,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &378306563
 Transform:
@@ -3824,7 +3830,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &423519981
 Transform:
@@ -7232,7 +7238,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &796613948
 Transform:
@@ -12938,6 +12944,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Confetti
       objectReference: {fileID: 0}
+    - target: {fileID: 4626666903383812956, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14243,6 +14253,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Confetti
       objectReference: {fileID: 0}
+    - target: {fileID: 4626666903383812956, guid: 63caae42bd2be474da7bdcda050b9beb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14726,7 +14740,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1659536172
 Transform:
@@ -14869,7 +14883,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1672725455
 Transform:
@@ -14983,7 +14997,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1676381122
 Transform:
@@ -16552,7 +16566,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1816079136
 Transform:
