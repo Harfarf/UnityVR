@@ -219,12 +219,9 @@ La iluminación de la feria está horneada. Todo lo que no se mueve (suelo, case
 
 El contador de FPS está siempre visible junto a la información del visor. Calcula la media de los últimos 30 frames con `Time.unscaledDeltaTime`.
 
-| Visor | FPS medidos | Notas |
+| Visor | FPS medidos |
 | --- | --- | --- |
-| Meta Quest 3S | 72 FPS estables | Único visor en el que se ha medido |
-| Meta Quest 2 | No medido | |
-| Meta Quest 3 | No medido | |
-| Meta Quest Pro | No medido | |
+| Meta Quest 3S | 72 FPS estables |
 
 En Quest 3S el visor iba a 72 Hz y el contador se mantenía en 72 FPS durante el recorrido y las casetas.
 
