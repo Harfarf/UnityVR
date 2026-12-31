@@ -4213,7 +4213,7 @@ GameObject:
   - component: {fileID: 453093673}
   - component: {fileID: 453093675}
   m_Layer: 0
-  m_Name: CansTarget2
+  m_Name: Target2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10671,7 +10671,7 @@ GameObject:
   - component: {fileID: 1160549108}
   - component: {fileID: 1160549110}
   m_Layer: 0
-  m_Name: CansTarget3
+  m_Name: Target3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10964,7 +10964,7 @@ GameObject:
   - component: {fileID: 1170630018}
   - component: {fileID: 1170630021}
   m_Layer: 0
-  m_Name: CansTarget1
+  m_Name: Target1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

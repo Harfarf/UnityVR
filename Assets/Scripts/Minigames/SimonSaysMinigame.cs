@@ -40,6 +40,8 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
             return;
         }
 
+
+        //---- Analogic inputs (Trigger & Grip)
         float leftTrigger = InputManager.Instance.GetFloat(InputCommand.TriggerLeft);
         float rightTrigger = InputManager.Instance.GetFloat(InputCommand.TriggerRight);
         float triggerValue = Mathf.Max(leftTrigger, rightTrigger);
@@ -82,6 +84,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
 
         if (state != GameState.Repeating) return;
 
+        //---- Inputs (when state is not Repeating)
         if (InputManager.Instance.GetInput(InputCommand.PrimaryButtonRight))
         {
             Press(1, InputCommand.PrimaryButtonRight);
@@ -119,9 +122,10 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
         gripHeld = false;
         triggerReleasedAt = 0f;
         gripReleasedAt = 0f;
-        _ = GameLoop(threadCancellationToken.Token);
+        _ = GameLoop(threadCancellationToken.Token); //_ cause is not called in await and compiler gets confused
     }
 
+    //Game Loop
     private async Awaitable GameLoop(CancellationToken token)
     {
         try
@@ -211,7 +215,7 @@ public class SimonSaysMinigame : MonoBehaviour, IMinigame
     private float LightDuration()
     {
         int level = Mathf.Max(0, sequence.Count - 1) / 3;
-        return 0.5f * Mathf.Pow(0.8f, level);
+        return 0.5f * Mathf.Pow(0.8f, level); //0.8 elevado a la 'level'
     }
 
     private float PauseDuration()

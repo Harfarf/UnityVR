@@ -76,6 +76,7 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
                         await PlaySound(soundDuration, token);
                     }
 
+                    //Select radio input
                     if (InputManager.Instance.GetInput(InputCommand.GripRight)) TrySelect(rightController);
                     if (InputManager.Instance.GetInput(InputCommand.GripLeft)) TrySelect(leftController);
 
@@ -94,6 +95,7 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
 
     private async Awaitable PlaySound(float duration, CancellationToken token)
     {
+        //Sound is shorter each round
         currentRadio.GetComponent<AudioSource>().Play();
         await Awaitable.WaitForSecondsAsync(duration, token);
         currentRadio.GetComponent<AudioSource>().Stop();
@@ -110,8 +112,10 @@ public class DarkSoundsMinigame : MonoBehaviour, IMinigame
                 if (answered) return;
 
                 answered = true;
+                //Reaction time measuring
                 float reactionTime = Time.time - answerStartTime;
                 totalReactionTime += reactionTime;
+                //Colors
                 Light correctLight = currentRadio.GetComponentInChildren<Light>();
                 correctLight.color = Color.green;
                 correctLight.enabled = true;

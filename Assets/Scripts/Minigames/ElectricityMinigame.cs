@@ -102,6 +102,7 @@ public class ElectricityMinigame : MonoBehaviour, IMinigame
                 }
                 if (!isWire) continue;
 
+                //We aproximate distance with ClosestPoint
                 Vector3 wirePoint = segment.ClosestPoint(side.transform.position);
                 Vector3 sidePoint = side.ClosestPoint(wirePoint);
                 wirePoint = segment.ClosestPoint(sidePoint);
