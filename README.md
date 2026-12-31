@@ -4,6 +4,8 @@ Memoria de la práctica final de Dispositivos Hardware. Feria en realidad virtua
 
 Al entrar al recinto, lo primero que se ve es la máquina de tickets y los tableros con información en el centro del escenario. A partir de ahí se pueden recorrer las casetas para jugar y coleccionar tickets. De fondo suena la música de ambiente de feria.
 
+![Vista general de la feria](Resources/GeneralPreview.gif)
+
 
 
 
@@ -56,6 +58,8 @@ El input se lee con el asset de Input Actions a través de `InputManager`. Ese s
 
 ### 3.1 Simón dice — Input
 
+![Simón dice](Resources/SimonSaysMinigame.gif)
+
 La máquina enseña una secuencia de luces y hay que repetirla en el mismo orden.
 
 1. El panel pide pulsar el joystick derecho para empezar.
@@ -87,6 +91,8 @@ Código: `SimonSaysMinigame` guarda la secuencia en una `List<int>` y el estado 
 
 ### 3.2 Alambre eléctrico — Hápticos y pose del mando
 
+![Alambre eléctrico](Resources/ElectricityMinigame.gif)
+
 Hay que llevar un aro por un alambre con curvas, de un poste al otro, sin tocarlo.
 
 1. Al reiniciar la caseta, el aro se coloca en la mano derecha, con el palo colocado hacia el mando.
@@ -115,6 +121,8 @@ El centro del aro es la media de las posiciones de los 4 lados. El cronómetro e
 
 ### 3.3 Torre de latas — Físicas
 
+![Torre de latas](Resources/CansMinigame.gif)
+
 Hay una pirámide de latas y hay que tirarlas lanzando pelotas.
 
 1. Al reiniciar, las latas vuelven a su sitio y las pelotas aparecen en la mesa.
@@ -138,6 +146,8 @@ Hardware usado: físicas, agarre, pose del mando al lanzar, sonido 3D de impacto
 
 ### 3.4 Dark Sounds — Audio espacial
 
+![Dark Sounds](Resources/DarkSoundsMinigame.gif)
+
 Caseta en la que hay que localizar de qué radio sale el sonido.
 
 1. Al reiniciar, el jugador debe colocarse en la plataforma.
@@ -160,6 +170,8 @@ Código: hay 8 radios en el array `allRadios`. La partida espera a que `Camera.m
 
 ### 3.5 Dianas — Caseta extra, físicas
 
+![Dianas](Resources/TargetMinigame.gif)
+
 Esta caseta es una ampliación de la feria. Usa físicas, agarre y pose del mando.
 
 Se lanzan las pelotas de la caseta contra la diana.
@@ -176,6 +188,8 @@ Código: cada throwable tiene tres `CollisionEvent`, uno por anillo: `CansTarget
 Hardware usado: físicas, agarre, pose del mando, sonido 3D de impacto y vibración al caer al suelo.
 
 ### 3.6 Globos — Caseta extra, físicas
+
+![Globos](Resources/BalloonsMinigame.gif)
 
 Esta caseta es una ampliación de la feria. Usa físicas, agarre y pose del mando.
 
